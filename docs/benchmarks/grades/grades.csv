@@ -1,0 +1,5 @@
+run_id,task,arm,run,grader_model,accuracy,completeness,concision,rubric_mean
+t4-research-summary__leanmesh__r1,t4-research-summary,leanmesh,1,claude-sonnet-5-5,5,5,5,5.0
+t4-research-summary__default__r2,t4-research-summary,default,2,claude-sonnet-5-5,5,5,5,5.0
+t4-research-summary__leanmesh__r2,t4-research-summary,leanmesh,2,claude-sonnet-5-5,5,5,4,4.667
+t4-research-summary__default__r1,t4-research-summary,default,1,claude-sonnet-5-5,4,3,4,3.667

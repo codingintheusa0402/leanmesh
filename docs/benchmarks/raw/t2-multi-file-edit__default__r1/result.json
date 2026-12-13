@@ -1,0 +1,90 @@
+{
+  "arm": "default",
+  "cost_usd": 0.047014,
+  "duration_ms": 5934,
+  "first_request_overhead": 20476,
+  "init": {
+    "agents": 6,
+    "mcp_servers": 0,
+    "plugins": 4,
+    "skills": 20,
+    "slash_commands": 56,
+    "tools": 27
+  },
+  "is_error": false,
+  "main_agent_usage": {
+    "cache_creation": 8706,
+    "cache_read": 77142,
+    "input": 8,
+    "output": 446
+  },
+  "model": "claude-sonnet-5-5",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "cache_creation": 8706,
+      "cache_read": 77142,
+      "cost_usd": 0.0470142,
+      "input": 8,
+      "output": 446
+    }
+  },
+  "new_tokens": 9160,
+  "recomputed_usage": {
+    "cache_creation": 8706,
+    "cache_read": 77142,
+    "input": 8,
+    "output": 170
+  },
+  "run": 1,
+  "run_id": "t2-multi-file-edit__default__r1",
+  "session_ids": [
+    "aa4fce90-0d9f-4331-931f-bd8738a6a9c3"
+  ],
+  "steps": [
+    {
+      "cost_usd": 0.0470142,
+      "duration_ms": 5934,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 8706,
+        "cache_read": 77142,
+        "input": 8,
+        "output": 446
+      },
+      "result_events": 1,
+      "resumed": false,
+      "session_id": "aa4fce90-0d9f-4331-931f-bd8738a6a9c3",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 4,
+      "usage": {
+        "cache_creation": 8706,
+        "cache_read": 77142,
+        "input": 8,
+        "output": 446
+      }
+    }
+  ],
+  "task": "t2-multi-file-edit",
+  "terminal_reason": "completed",
+  "timed_out": false,
+  "total_tokens": 86302,
+  "transcript_usage": {
+    "cache_creation": 8706,
+    "cache_read": 77142,
+    "input": 8,
+    "messages": 4,
+    "output": 446
+  },
+  "turns": 4,
+  "usage": {
+    "cache_creation": 8706,
+    "cache_read": 77142,
+    "input": 8,
+    "output": 446
+  },
+  "usage_source": "modelUsage of each call's last result event (sub-agents included)",
+  "wall_s": 6.6
+}

@@ -1,0 +1,79 @@
+{
+  "_comments": {
+    "claude_bin": "claude executable (env LEANMESH_CLAUDE_BIN wins)",
+    "claude_projects_dir": "where Claude Code keeps transcripts",
+    "small_model": "model for cheat card, verify questions and grading calls",
+    "day_budget_tokens": "watch budget: exit 3 when today's logged tokens reach this",
+    "session_context_cap": "watch session / refresh / statusline: context size that counts as too long",
+    "on_over": "watch session action when over cap: none | request-refresh | compact",
+    "compact_pane": "tmux pane that receives /compact when on_over is compact (never guessed)",
+    "tmux_socket": "tmux -L socket for relay and compact (empty = default server)",
+    "compact_every_hours": "send /compact at most once per this many hours per session",
+    "compact_keep_hint": "text after /compact telling it what to keep",
+    "request_file": "file written when on_over is request-refresh (relative to the project)",
+    "alert_cmd": "shell command that receives each alert on stdin (empty = print to stderr)",
+    "rulebook": "extra rule files for the cheat card, besides the project CLAUDE.md",
+    "relay_prompt_char": "character that starts the input line of a Claude Code pane",
+    "statusline_cache_s": "seconds the statusline reuses today's token total",
+    "permission_mode": "--permission-mode for headless calls",
+    "setting_sources": "--setting-sources for headless calls",
+    "extra_args": "extra arguments appended to every run-role call",
+    "roles": "per role: model, cap_tokens, timeout_s, max_turns, tools, input_cap_chars, optional card path",
+    "schemas": "named output schemas for run-role: {name: {key: str|list|dict|int|num|bool}}",
+    "gates": "gates that `leanmesh gate all` runs, in order: a list of {\"type\": \"media|files|publish\", \"name\": optional label, \"args\": [arguments of that gate], \"timeout_s\": optional}; an empty list means gate all exits 2 (nothing to run)"
+  },
+  "claude_bin": "claude",
+  "claude_projects_dir": "~/.claude/projects",
+  "small_model": "haiku",
+  "day_budget_tokens": 5000000,
+  "session_context_cap": 150000,
+  "on_over": "none",
+  "compact_pane": "",
+  "tmux_socket": "",
+  "compact_every_hours": 6,
+  "compact_keep_hint": "open items, decisions made, files by path",
+  "request_file": ".leanmesh/state/refresh-requested.json",
+  "alert_cmd": "",
+  "rulebook": [],
+  "relay_prompt_char": "❯",
+  "statusline_cache_s": 60,
+  "permission_mode": "acceptEdits",
+  "setting_sources": "project,local",
+  "extra_args": [],
+  "roles": {
+    "researcher": {
+      "model": "sonnet",
+      "cap_tokens": 400000,
+      "timeout_s": 900,
+      "max_turns": 30,
+      "tools": "Read,Grep,Glob,Write",
+      "input_cap_chars": 60000
+    },
+    "summarizer": {
+      "model": "haiku",
+      "cap_tokens": 150000,
+      "timeout_s": 300,
+      "max_turns": 10,
+      "tools": "Read,Write",
+      "input_cap_chars": 120000
+    },
+    "reviewer": {
+      "model": "sonnet",
+      "cap_tokens": 300000,
+      "timeout_s": 600,
+      "max_turns": 20,
+      "tools": "Read,Grep,Glob,Write",
+      "input_cap_chars": 80000
+    },
+    "qa": {
+      "model": "haiku",
+      "cap_tokens": 150000,
+      "timeout_s": 300,
+      "max_turns": 15,
+      "tools": "Read,Grep,Glob,Bash,Write",
+      "input_cap_chars": 60000
+    }
+  },
+  "schemas": {},
+  "gates": []
+}

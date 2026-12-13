@@ -1,0 +1,12 @@
+{
+  "name": "leanmesh",
+  "description": "LeanMesh: a lean-context preset for Claude Code",
+  "owner": { "name": "LeanMesh contributors" },
+  "plugins": [
+    {
+      "name": "leanmesh",
+      "source": "./",
+      "description": "Lean context, capped and routed work, multi-session helpers and script QA gates"
+    }
+  ]
+}

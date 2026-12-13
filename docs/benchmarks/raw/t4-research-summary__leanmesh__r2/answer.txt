@@ -1,0 +1,19 @@
+**Brief: sensor product line (six internal reports)**
+
+**Q1 – Mk3 warm-up and certification.** The Mk3 needs 40 seconds to warm up. Certification CX-63194, issued by the Norvik Standards Board, covers it (engineering spec). For comparison, the Mk2 needs 57 seconds.
+
+**Q2 – Recall.** Batch K-1053-R was recalled. Field returns traced the fault to solder voids on the relay board (quality bulletin). Batch K-9716-R was inspected and cleared. A firmware timing bug affecting fewer than ten units did not trigger a recall.
+
+**Q3 – Tier-2 support.** Tier-2 accounts get a first response within 7 hours (support handbook). Tier-1 gets 14 hours.
+
+**Q4 – Mesh pairing.** Firmware 4.14 introduced mesh pairing and shipped in Q3 2025 (product roadmap).
+
+**Q5 – New warehouse.** The new regional warehouse will be in Kestrel Bay (logistics update). The existing sample store stays in Ostrava Fen.
+
+**Contradictions between documents**
+1. **Maximum operating temperature.** The engineering spec (`01_engineering_spec.md`) says 65 °C for the whole line. The field notes (`06_field_notes.md`) say 60 °C.
+2. **Tessera Pro launch month.** The quality bulletin (`02_quality_bulletin.md`) says February. The support handbook (`04_support_handbook.md`) says January, citing the current go-to-market calendar.
+
+None of the documents is dated or marked as draft or superseded, so the files don't show which side is right in either case. The engineering spec is the more natural source for a temperature limit, but that is my judgement. The Pro launch date can't be settled without the go-to-market calendar, which I didn't see.
+
+The answers to Q1–Q5 are not contradicted by any other document.

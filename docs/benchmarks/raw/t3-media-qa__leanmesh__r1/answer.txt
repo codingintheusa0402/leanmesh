@@ -1,0 +1,1 @@
+{"verdict": "FAIL", "loudness_lufs": -23.3, "defects": [{"type": "silence", "start": 4.2, "end": 6.72}, {"type": "black_video", "start": 25.72, "end": 26.92}]}

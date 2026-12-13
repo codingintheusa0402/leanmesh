@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Fake `claude` for offline tests. Never calls a model.
+
+Env:
+  LEANMESH_STUB_FIXTURE   stream-json file replayed line by line on stdout; or a directory of *.jsonl files replayed
+                          one per invocation in name order (a counter file .stub-count in that directory keeps place)
+  LEANMESH_STUB_DELAY_MS  delay before each line (default 0)
+  LEANMESH_STUB_EXIT      exit code (default 0)
+  LEANMESH_STUB_ARGV_LOG  if set, one JSON line per invocation with argv is appended there
+A fixture line {"type": "stub_write", "path": P, "text": T} is not printed; the stub writes T to P instead.
+--output-format text|json prints only the result text | the result object; stream-json (default) prints every line.
+"""
+import json
+import os
+import sys
+import time
+
+
+def pick_fixture():
+    f = os.environ.get("LEANMESH_STUB_FIXTURE")
+    if not f or not os.path.isdir(f):
+        return f
+    files = sorted(x for x in os.listdir(f) if x.endswith(".jsonl"))
+    counter = os.path.join(f, ".stub-count")
+    try:
+        n = int(open(counter).read())
+    except (OSError, ValueError):
+        n = 0
+    with open(counter, "w") as fh:
+        fh.write(str(n + 1))
+    return os.path.join(f, files[min(n, len(files) - 1)]) if files else None
+
+
+def main(argv):
+    if "--version" in argv or "-v" in argv:
+        print("0.0.0 (LeanMesh test stub)")
+        return 0
+    if os.environ.get("LEANMESH_STUB_ARGV_LOG"):
+        with open(os.environ["LEANMESH_STUB_ARGV_LOG"], "a") as fh:
+            fh.write(json.dumps(argv) + "\n")
+    if not sys.stdin.isatty():
+        try:
+            sys.stdin.read()
+        except (OSError, ValueError):
+            pass
+    fmt = argv[argv.index("--output-format") + 1] if "--output-format" in argv else "text"
+    delay = int(os.environ.get("LEANMESH_STUB_DELAY_MS") or 0) / 1000.0
+    fixture = pick_fixture()
+    result = None
+    if fixture:
+        with open(fixture) as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                d = json.loads(line)
+                if d.get("type") == "stub_write":
+                    os.makedirs(os.path.dirname(d["path"]), exist_ok=True)
+                    with open(d["path"], "w") as out:
+                        out.write(d["text"])
+                    continue
+                if delay:
+                    time.sleep(delay)
+                if d.get("type") == "result":
+                    result = d
+                if fmt == "stream-json":
+                    sys.stdout.write(json.dumps(d) + "\n")
+                    sys.stdout.flush()
+    if fmt == "json" and result is not None:
+        print(json.dumps(result))
+    elif fmt == "text" and result is not None:
+        print(result.get("result", ""))
+    return int(os.environ.get("LEANMESH_STUB_EXIT") or 0)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

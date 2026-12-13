@@ -1,0 +1,90 @@
+{
+  "arm": "default",
+  "cost_usd": 0.086281,
+  "duration_ms": 17185,
+  "first_request_overhead": 20518,
+  "init": {
+    "agents": 6,
+    "mcp_servers": 0,
+    "plugins": 4,
+    "skills": 20,
+    "slash_commands": 56,
+    "tools": 27
+  },
+  "is_error": false,
+  "main_agent_usage": {
+    "cache_creation": 13109,
+    "cache_read": 151567,
+    "input": 14,
+    "output": 1866
+  },
+  "model": "claude-sonnet-5-5",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "cache_creation": 13109,
+      "cache_read": 151567,
+      "cost_usd": 0.08628069999999999,
+      "input": 14,
+      "output": 1866
+    }
+  },
+  "new_tokens": 14989,
+  "recomputed_usage": {
+    "cache_creation": 13109,
+    "cache_read": 151567,
+    "input": 14,
+    "output": 729
+  },
+  "run": 2,
+  "run_id": "t4-research-summary__default__r2",
+  "session_ids": [
+    "3a4dee1e-d4b9-4edd-ab03-b6516f75922f"
+  ],
+  "steps": [
+    {
+      "cost_usd": 0.08628069999999999,
+      "duration_ms": 17185,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 13109,
+        "cache_read": 151567,
+        "input": 14,
+        "output": 1866
+      },
+      "result_events": 1,
+      "resumed": false,
+      "session_id": "3a4dee1e-d4b9-4edd-ab03-b6516f75922f",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 7,
+      "usage": {
+        "cache_creation": 13109,
+        "cache_read": 151567,
+        "input": 14,
+        "output": 1866
+      }
+    }
+  ],
+  "task": "t4-research-summary",
+  "terminal_reason": "completed",
+  "timed_out": false,
+  "total_tokens": 166556,
+  "transcript_usage": {
+    "cache_creation": 13109,
+    "cache_read": 151567,
+    "input": 14,
+    "messages": 7,
+    "output": 1866
+  },
+  "turns": 7,
+  "usage": {
+    "cache_creation": 13109,
+    "cache_read": 151567,
+    "input": 14,
+    "output": 1866
+  },
+  "usage_source": "modelUsage of each call's last result event (sub-agents included)",
+  "wall_s": 17.7
+}

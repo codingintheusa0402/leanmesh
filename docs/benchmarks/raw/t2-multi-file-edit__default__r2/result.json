@@ -1,0 +1,90 @@
+{
+  "arm": "default",
+  "cost_usd": 0.048208,
+  "duration_ms": 5934,
+  "first_request_overhead": 20478,
+  "init": {
+    "agents": 6,
+    "mcp_servers": 0,
+    "plugins": 4,
+    "skills": 20,
+    "slash_commands": 56,
+    "tools": 27
+  },
+  "is_error": false,
+  "main_agent_usage": {
+    "cache_creation": 8946,
+    "cache_read": 77480,
+    "input": 8,
+    "output": 466
+  },
+  "model": "claude-sonnet-5-5",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "cache_creation": 8946,
+      "cache_read": 77480,
+      "cost_usd": 0.048208,
+      "input": 8,
+      "output": 466
+    }
+  },
+  "new_tokens": 9420,
+  "recomputed_usage": {
+    "cache_creation": 8946,
+    "cache_read": 77480,
+    "input": 8,
+    "output": 128
+  },
+  "run": 2,
+  "run_id": "t2-multi-file-edit__default__r2",
+  "session_ids": [
+    "cb3582ea-08e2-4fcd-a743-6c127d1eb188"
+  ],
+  "steps": [
+    {
+      "cost_usd": 0.048208,
+      "duration_ms": 5934,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 8946,
+        "cache_read": 77480,
+        "input": 8,
+        "output": 466
+      },
+      "result_events": 1,
+      "resumed": false,
+      "session_id": "cb3582ea-08e2-4fcd-a743-6c127d1eb188",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 5,
+      "usage": {
+        "cache_creation": 8946,
+        "cache_read": 77480,
+        "input": 8,
+        "output": 466
+      }
+    }
+  ],
+  "task": "t2-multi-file-edit",
+  "terminal_reason": "completed",
+  "timed_out": false,
+  "total_tokens": 86900,
+  "transcript_usage": {
+    "cache_creation": 8946,
+    "cache_read": 77480,
+    "input": 8,
+    "messages": 4,
+    "output": 466
+  },
+  "turns": 5,
+  "usage": {
+    "cache_creation": 8946,
+    "cache_read": 77480,
+    "input": 8,
+    "output": 466
+  },
+  "usage_source": "modelUsage of each call's last result event (sub-agents included)",
+  "wall_s": 6.6
+}

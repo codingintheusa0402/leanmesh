@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-13
+
+### Added
+- `leanmesh` command-line entry point with `--version` and `help`.
+- Token tools: `usage` (tokens by day, session or model from Claude Code transcripts), `watch` (day budget and
+  per-session context cap), `run-role` (one capped headless call per role), `statusline`.
+- Token-diet rules block, written into a project's `CLAUDE.md` between markers by `init`.
+- Three worker sub-agent tiers (`worker-haiku`, `worker-sonnet`, `worker-opus`), four role-card templates
+  (researcher, summarizer, reviewer, qa) and a routing guide.
+- Multi-session helpers: `relay` (type into another tmux pane only when its input box is empty), `cheatcard`
+  (build `CHEATCARD.md`), `refresh` (swap a long session for a fresh one).
+- Guards: `tmux-guard` PreToolUse hook (refuses commands that kill the shared tmux server) and `secretmask`
+  (mask token-shaped strings).
+- `init` and `uninstall` with an install manifest that records every change; `init` installs the rules block, the
+  worker agents, the `leanmesh` skill folder (`--no-skill` to skip) and a starter config, and optionally the tmux
+  guard hook and the statusline (`--with-tmux-guard`, `--with-statusline`); `--dry-run` lists what it would do.
+- Script QA gates: `gate media`, `gate files`, `gate publish` and `gate all` (a gate that cannot run counts as a
+  failure); `gate all` reads the `gates` list of the config.
+- `leanmesh.example.json`: every config key with a one-line comment.
+- One-command installer for macOS and Linux (`install/install.sh`).
+- Claude Code plugin manifest, plugin marketplace manifest and the `leanmesh` skill.
+- Offline examples: log triage, media QA, two-session relay.
+- Unit tests for core and edge scripts, and a continuous-integration workflow for Linux and macOS.
+- Benchmark harness under `docs/benchmarks/harness/`, with the results of 20 runs (`docs/benchmarks/REPORT.md`),
+  the anonymised real-usage history and refresh data (`docs/benchmarks/history/`) and `refresh_bars.py`.
+- English and Korean README, hero recording (`docs/assets/hero.gif`), research notes (`docs/research/`).
+- Community files: contributing guide, code of conduct, security policy, issue and pull-request templates, license.

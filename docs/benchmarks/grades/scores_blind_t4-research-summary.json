@@ -1,0 +1,22 @@
+{
+  "A4477": {
+    "accuracy": 5,
+    "completeness": 5,
+    "concision": 5
+  },
+  "A4629": {
+    "accuracy": 5,
+    "completeness": 5,
+    "concision": 5
+  },
+  "A7600": {
+    "accuracy": 5,
+    "completeness": 5,
+    "concision": 4
+  },
+  "A9978": {
+    "accuracy": 4,
+    "completeness": 3,
+    "concision": 4
+  }
+}

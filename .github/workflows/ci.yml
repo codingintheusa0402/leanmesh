@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg and tmux (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg tmux
+      - name: Install ffmpeg and tmux (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg tmux
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests
+      - name: Examples (offline, stubbed claude)
+        run: |
+          for d in examples/*/; do
+            if [ -f "$d/run.sh" ]; then echo "== $d"; sh "$d/run.sh"; fi
+          done

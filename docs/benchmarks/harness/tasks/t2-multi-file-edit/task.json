@@ -1,0 +1,9 @@
+{
+  "id": "t2-multi-file-edit",
+  "title": "Rename a public function and fix a seeded bug",
+  "seed": 202,
+  "prompt": "The current directory holds a small Python package (shopkit) with a unittest suite in tests/ (run it with: python3 -m unittest discover -s tests -t .). Two jobs. (1) Rename the public function `{OLD}` to `{NEW}` everywhere it is defined, imported, called or mentioned (package, tests, docs strings), keeping behaviour identical. (2) One test in the suite currently fails; find the cause in the package code and fix the package (do not change the failing test's expectations). When done, the whole suite must pass. Reply with one short sentence saying what you changed.",
+  "allowedTools": "Bash,Read,Edit,Write,Glob,Grep",
+  "max_turns": 40,
+  "timeout_s": 900
+}

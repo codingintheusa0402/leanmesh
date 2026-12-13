@@ -1,0 +1,1 @@
+I renamed `order_amount` to `calculate_amount_due` in the package and tests, and fixed `apply_percent_discount` in `shopkit/discounts.py` to round half up instead of down. All 17 tests now pass.

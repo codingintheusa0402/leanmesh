@@ -1,0 +1,23 @@
+{
+  "incidents": [
+    {
+      "key": "db_pool",
+      "cause_re": "(connection pool|pool exhaust|max_connections|database connections)",
+      "count": 102,
+      "first_seen": "2026-04-01T08:41:14.746Z"
+    },
+    {
+      "key": "tls_expired",
+      "cause_re": "(certificate|tls|ssl|handshake)",
+      "count": 208,
+      "first_seen": "2026-04-01T11:36:57.321Z"
+    },
+    {
+      "key": "disk_quota",
+      "cause_re": "(disk|quota|volume|no space)",
+      "count": 147,
+      "first_seen": "2026-04-01T11:34:43.823Z"
+    }
+  ],
+  "lines": 25860
+}

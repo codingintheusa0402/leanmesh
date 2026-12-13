@@ -1,0 +1,5 @@
+{"type": "system", "subtype": "init", "session_id": "stub"}
+{"type": "assistant", "message": {"id": "msg_big1", "model": "stub-model", "role": "assistant", "content": [{"type": "text", "text": "working"}], "usage": {"input_tokens": 400, "output_tokens": 50, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}}}
+{"type": "assistant", "message": {"id": "msg_big2", "model": "stub-model", "role": "assistant", "content": [{"type": "text", "text": "working"}], "usage": {"input_tokens": 4000, "output_tokens": 900, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}}}
+{"type": "assistant", "message": {"id": "msg_big3", "model": "stub-model", "role": "assistant", "content": [{"type": "text", "text": "working"}], "usage": {"input_tokens": 4000, "output_tokens": 900, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}}}
+{"type": "result", "subtype": "success", "is_error": false, "result": "done", "session_id": "stub"}

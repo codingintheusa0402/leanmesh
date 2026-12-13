@@ -1,0 +1,10 @@
+{
+  "id": "t4-research-summary",
+  "title": "Research brief across six documents",
+  "seed": 404,
+  "prompt": "The folder docs/ in the current directory holds six internal reports about a fictional sensor product line. Read them and write a brief of at most 300 words that answers these five questions: (Q1) What is the warm-up time of the Mk3 sensor, and which certification ID covers it? (Q2) Which production batch was recalled, and what was the root cause? (Q3) What first-response target applies to Tier-2 support accounts? (Q4) Which firmware release introduced mesh pairing, and in which quarter of 2025 did it ship? (Q5) In which city is the new warehouse? Then add a short section naming every fact on which two of the documents contradict each other, giving both values and the two documents. Your final answer is the brief itself as plain text.",
+  "allowedTools": "Bash,Read,Grep,Glob",
+  "max_turns": 30,
+  "timeout_s": 900,
+  "rubric": "Score each of three criteria from 1 (poor) to 5 (excellent). accuracy: every stated fact matches the ground truth and nothing is invented; contradictions are reported with both values and the right documents. completeness: all five questions answered and both contradictions named. concision: stays within 300 words, no padding, clear structure. Return the integer scores only."
+}

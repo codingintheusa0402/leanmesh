@@ -1,0 +1,90 @@
+{
+  "arm": "leanmesh",
+  "cost_usd": 0.052554,
+  "duration_ms": 6955,
+  "first_request_overhead": 21504,
+  "init": {
+    "agents": 9,
+    "mcp_servers": 0,
+    "plugins": 4,
+    "skills": 21,
+    "slash_commands": 57,
+    "tools": 27
+  },
+  "is_error": false,
+  "main_agent_usage": {
+    "cache_creation": 9776,
+    "cache_read": 57377,
+    "input": 6,
+    "output": 770
+  },
+  "model": "claude-sonnet-5-5",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "cache_creation": 9776,
+      "cache_read": 57377,
+      "cost_usd": 0.0525537,
+      "input": 6,
+      "output": 770
+    }
+  },
+  "new_tokens": 10552,
+  "recomputed_usage": {
+    "cache_creation": 9776,
+    "cache_read": 57377,
+    "input": 6,
+    "output": 18
+  },
+  "run": 1,
+  "run_id": "t1-log-triage__leanmesh__r1",
+  "session_ids": [
+    "0dfa5dba-ff2d-4f95-94fe-b6b996976da7"
+  ],
+  "steps": [
+    {
+      "cost_usd": 0.0525537,
+      "duration_ms": 6955,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 9776,
+        "cache_read": 57377,
+        "input": 6,
+        "output": 770
+      },
+      "result_events": 1,
+      "resumed": false,
+      "session_id": "0dfa5dba-ff2d-4f95-94fe-b6b996976da7",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 3,
+      "usage": {
+        "cache_creation": 9776,
+        "cache_read": 57377,
+        "input": 6,
+        "output": 770
+      }
+    }
+  ],
+  "task": "t1-log-triage",
+  "terminal_reason": "completed",
+  "timed_out": false,
+  "total_tokens": 67929,
+  "transcript_usage": {
+    "cache_creation": 9776,
+    "cache_read": 57377,
+    "input": 6,
+    "messages": 3,
+    "output": 770
+  },
+  "turns": 3,
+  "usage": {
+    "cache_creation": 9776,
+    "cache_read": 57377,
+    "input": 6,
+    "output": 770
+  },
+  "usage_source": "modelUsage of each call's last result event (sub-agents included)",
+  "wall_s": 7.6
+}

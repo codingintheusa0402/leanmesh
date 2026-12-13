@@ -1,0 +1,90 @@
+{
+  "arm": "leanmesh",
+  "cost_usd": 0.120283,
+  "duration_ms": 9767,
+  "first_request_overhead": 21519,
+  "init": {
+    "agents": 9,
+    "mcp_servers": 0,
+    "plugins": 4,
+    "skills": 21,
+    "slash_commands": 57,
+    "tools": 27
+  },
+  "is_error": false,
+  "main_agent_usage": {
+    "cache_creation": 10541,
+    "cache_read": 57351,
+    "input": 8,
+    "output": 1222
+  },
+  "model": "claude-sonnet-5-5",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "cache_creation": 25089,
+      "cache_read": 95128,
+      "cost_usd": 0.1202828,
+      "input": 18,
+      "output": 3220
+    }
+  },
+  "new_tokens": 28327,
+  "recomputed_usage": {
+    "cache_creation": 25089,
+    "cache_read": 95128,
+    "input": 18,
+    "output": 925
+  },
+  "run": 2,
+  "run_id": "t4-research-summary__leanmesh__r2",
+  "session_ids": [
+    "07d0a9a8-4f13-42f4-9856-908b2f3daf83"
+  ],
+  "steps": [
+    {
+      "cost_usd": 0.1202828,
+      "duration_ms": 9767,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 10541,
+        "cache_read": 57351,
+        "input": 8,
+        "output": 1222
+      },
+      "result_events": 2,
+      "resumed": false,
+      "session_id": "07d0a9a8-4f13-42f4-9856-908b2f3daf83",
+      "subagent_messages": 5,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 3,
+      "usage": {
+        "cache_creation": 25089,
+        "cache_read": 95128,
+        "input": 18,
+        "output": 3220
+      }
+    }
+  ],
+  "task": "t4-research-summary",
+  "terminal_reason": "completed",
+  "timed_out": false,
+  "total_tokens": 123455,
+  "transcript_usage": {
+    "cache_creation": 25089,
+    "cache_read": 95128,
+    "input": 18,
+    "messages": 8,
+    "output": 3220
+  },
+  "turns": 3,
+  "usage": {
+    "cache_creation": 25089,
+    "cache_read": 95128,
+    "input": 18,
+    "output": 3220
+  },
+  "usage_source": "modelUsage of each call's last result event (sub-agents included)",
+  "wall_s": 25.5
+}

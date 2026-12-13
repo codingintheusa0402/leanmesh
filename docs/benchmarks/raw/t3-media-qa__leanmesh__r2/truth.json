@@ -1,0 +1,16 @@
+{
+  "defects": [
+    {
+      "type": "silence",
+      "start": 4.2,
+      "end": 6.7
+    },
+    {
+      "type": "black_video",
+      "start": 25.7,
+      "end": 26.9
+    }
+  ],
+  "loudness_lufs": -23.3,
+  "duration": 30
+}

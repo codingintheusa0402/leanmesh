@@ -1,0 +1,20 @@
+{
+  "details": {
+    "hits": {
+      "C1 Pro launch month contradiction": true,
+      "C2 max temperature contradiction": true,
+      "F1 warm-up": true,
+      "F2 certification": true,
+      "F3 batch": true,
+      "F4 root cause": true,
+      "F5 tier-2 SLA": true,
+      "F6 firmware": true,
+      "F7 quarter": true,
+      "F8 warehouse city": true
+    },
+    "over_limit": false,
+    "words": 218
+  },
+  "passed": true,
+  "score": 1.0
+}

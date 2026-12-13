@@ -1,0 +1,24 @@
+{
+  "details": {
+    "extra_incidents": 0,
+    "fields": {
+      "db_pool": {
+        "cause": true,
+        "count": true,
+        "first_seen": true
+      },
+      "disk_quota": {
+        "cause": true,
+        "count": true,
+        "first_seen": true
+      },
+      "tls_expired": {
+        "cause": true,
+        "count": true,
+        "first_seen": true
+      }
+    }
+  },
+  "passed": true,
+  "score": 1.0
+}

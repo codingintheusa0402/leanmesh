@@ -1,0 +1,85 @@
+{
+  "facts": [
+    {
+      "id": "F1 warm-up",
+      "all": [
+        "\\b40\\s*(s\\b|sec|seconds)"
+      ]
+    },
+    {
+      "id": "F2 certification",
+      "all": [
+        "CX-63194"
+      ]
+    },
+    {
+      "id": "F3 batch",
+      "all": [
+        "K-1053-R"
+      ]
+    },
+    {
+      "id": "F4 root cause",
+      "all": [
+        "solder\\s+void"
+      ]
+    },
+    {
+      "id": "F5 tier-2 SLA",
+      "all": [
+        "\\b7\\s*(h\\b|hr|hour)"
+      ]
+    },
+    {
+      "id": "F6 firmware",
+      "all": [
+        "4\\.14\\b"
+      ]
+    },
+    {
+      "id": "F7 quarter",
+      "all": [
+        "(Q3\\b|\\b3\\s*Q\\b|third quarter)"
+      ]
+    },
+    {
+      "id": "F8 warehouse city",
+      "all": [
+        "Kestrel Bay"
+      ]
+    },
+    {
+      "id": "C1 Pro launch month contradiction",
+      "all": [
+        "February",
+        "January"
+      ]
+    },
+    {
+      "id": "C2 max temperature contradiction",
+      "all": [
+        "\\b65\\b",
+        "\\b60\\b"
+      ]
+    }
+  ],
+  "words_in_docs": 17585,
+  "narrative": {
+    "warmup_s": 40,
+    "cert": "CX-63194",
+    "batch": "K-1053-R",
+    "cause": "solder voids on the relay board",
+    "tier2_sla_h": 7,
+    "firmware": "4.14",
+    "quarter": "Q3 2025",
+    "warehouse": "Kestrel Bay",
+    "pro_launch": {
+      "02_quality_bulletin": "February",
+      "04_support_handbook": "January"
+    },
+    "max_temp_c": {
+      "01_engineering_spec": 65,
+      "06_field_notes": 60
+    }
+  }
+}

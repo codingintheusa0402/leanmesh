@@ -1,0 +1,13 @@
+{
+  "details": {
+    "false_defects": 0,
+    "loudness_ok": true,
+    "matched": [
+      "silence",
+      "black_video"
+    ],
+    "verdict_ok": true
+  },
+  "passed": true,
+  "score": 1.0
+}

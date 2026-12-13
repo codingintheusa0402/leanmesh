@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Fake `claude` for offline examples and tests. It never contacts anything.
+
+Contract: accepts and ignores any flags (-p, --output-format, --resume, --model, ...).
+  LEANMESH_STUB_FIXTURE    stream-json file replayed line by line (default: a short built-in reply)
+  LEANMESH_STUB_DELAY_MS   pause after each replayed line
+  LEANMESH_STUB_EXIT       exit code (default 0)
+Optional extension: LEANMESH_STUB_WRITE=<file> makes the stub create that file (relative to the working
+directory) with LEANMESH_STUB_WRITE_TEXT (default "stub output"), as a real call would write its output file.
+"""
+import json
+import os
+import sys
+import time
+
+DEFAULT = [
+    {"type": "system", "subtype": "init", "session_id": "stub-session", "model": "stub-model"},
+    {"type": "assistant", "message": {"id": "msg_stub_1", "model": "stub-model", "role": "assistant",
+     "content": [{"type": "text", "text": "stub reply"}],
+     "usage": {"input_tokens": 120, "output_tokens": 30, "cache_creation_input_tokens": 0,
+               "cache_read_input_tokens": 0}}},
+    {"type": "result", "subtype": "success", "is_error": False, "result": "stub reply",
+     "session_id": "stub-session", "usage": {"input_tokens": 120, "output_tokens": 30}},
+]
+
+
+def main():
+    fixture = os.environ.get("LEANMESH_STUB_FIXTURE")
+    delay = float(os.environ.get("LEANMESH_STUB_DELAY_MS", "0") or 0) / 1000.0
+    if fixture:
+        try:
+            lines = [ln.rstrip("\n") for ln in open(fixture, encoding="utf-8") if ln.strip()]
+        except OSError as e:
+            sys.stderr.write("stub: cannot read fixture: %s\n" % e)
+            return 1
+    else:
+        lines = [json.dumps(x) for x in DEFAULT]
+    target = os.environ.get("LEANMESH_STUB_WRITE")
+    if target:
+        os.makedirs(os.path.dirname(os.path.abspath(target)), exist_ok=True)
+        with open(target, "w", encoding="utf-8") as f:
+            f.write(os.environ.get("LEANMESH_STUB_WRITE_TEXT", "stub output") + "\n")
+    for ln in lines:
+        try:
+            sys.stdout.write(ln + "\n")
+            sys.stdout.flush()
+        except BrokenPipeError:
+            break
+        if delay:
+            time.sleep(delay)
+    return int(os.environ.get("LEANMESH_STUB_EXIT", "0") or 0)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

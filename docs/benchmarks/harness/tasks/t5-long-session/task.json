@@ -1,0 +1,17 @@
+{
+  "id": "t5-long-session",
+  "title": "Five-step data-cleaning session",
+  "seed": 505,
+  "bench_cap_tokens": 37000,
+  "note": "bench_cap_tokens is a scaled-down context cap for the session-refresh arm; it is reported with the results. Reason: in the dry-runs (haiku) the main-agent context of one continuous session was about 26k tokens after step 1, 31k, 34k, 37k after step 4 in the default arm, and about 31k, 35k, 37-38k, 39-41k in the preset arm (its first request is about 22k; the default arm's is about 19.5k). A cap of 37,000 sits between steps 2 and 3-4 of the preset arm, so about one refresh happens (in the dry-run: after step 4, context 38.5k); the fresh session starts near 25k. The value was derived from these runs, not tuned on the main model, whose context growth may differ; the number of refreshes per run is recorded in each result.",
+  "prompts": [
+    "The current directory holds data/orders.csv, a messy export of customer orders (columns: order_id, customer_id, country, order_date, amount). Step 1 of 5. Create clean.py with a function normalize_country(value) that maps the many spellings of a country (names, ISO-2, ISO-3 codes, odd casing and spaces) to ISO 3166 alpha-2 codes. Anything unknown, empty or not a real country must become the sentinel '{SENTINEL}'. Then run it to write out/orders_s1.csv (same columns, country normalized, all rows kept). Reply with how many rows ended up with the sentinel.",
+    "Step 2 of 5. Now normalize order_date. The file mixes formats: YYYY-MM-DD, DD/MM/YYYY, 'Mon DD, YYYY' (for example Mar 5, 2024) and YYYYMMDD; a few values are not valid dates. Write out/orders_s2.csv with order_date as YYYY-MM-DD (keep the step 1 country work). Rows whose date cannot be parsed must not be in orders_s2.csv; write them unchanged to out/rejects.csv instead. Reply with how many rows were rejected.",
+    "Step 3 of 5. Normalize the amount column in out/orders_s2.csv: strip currency symbols and codes (such as $, EUR, USD), thousands separators and spaces, and write the number with two decimals. Save as out/orders_s3.csv. Reply with the sum of all amounts in that file, to two decimals.",
+    "Step 4 of 5. Remove duplicates from out/orders_s3.csv: rows with the same customer_id and the same order_date are duplicates; keep only the one with the highest amount. Save as out/orders_s4.csv. Reply with how many rows were dropped as duplicates.",
+    "Step 5 of 5. Do not re-run or re-derive anything from the data files; answer from what we established earlier in this work. Reply with one JSON object and nothing else: {\"sentinel\": \"<the unknown-country sentinel from step 1>\", \"sentinel_rows\": <how many rows got that sentinel in step 1>, \"rejected\": <rows rejected for bad dates in step 2>}"
+  ],
+  "allowedTools": "Bash,Read,Edit,Write,Glob,Grep",
+  "max_turns": 30,
+  "timeout_s": 900
+}

@@ -1,0 +1,9 @@
+{
+  "id": "t1-log-triage",
+  "title": "Log triage (read-only)",
+  "seed": 101,
+  "prompt": "The file app.log in the current directory is an application log (about 25,000 lines). It hides exactly three distinct root-cause incidents among routine noise and look-alike lines. Each root cause is stated by its own signature message on ERROR lines. Downstream symptom lines (for example failed requests) are not root-cause lines. For each of the three root causes report: root_cause (a short description), count (the number of ERROR lines that state that root cause), and first_seen (the timestamp of the first such line, copied exactly as written in the log). Your final answer must be one JSON object and nothing else, in this shape: {\"incidents\": [{\"root_cause\": \"...\", \"count\": 0, \"first_seen\": \"...\"}]}",
+  "allowedTools": "Bash,Read,Grep,Glob",
+  "max_turns": 30,
+  "timeout_s": 900
+}

@@ -1,0 +1,18 @@
+{
+  "details": {
+    "step5": {
+      "rejected": true,
+      "sentinel": true,
+      "sentinel_rows": true
+    },
+    "step_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "passed": true,
+  "score": 1.0
+}

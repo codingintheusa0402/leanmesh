@@ -1,0 +1,22 @@
+**Tessera sensor line: brief**
+
+**Q1. Mk3 warm-up and certification.** The Mk3 needs 40 seconds of warm-up before its readings are valid. Certification CX-63194, issued by the Norvik Standards Board, covers it. (Source: 01_engineering_spec.)
+
+**Q2. Recalled batch.** Batch K-1053-R was recalled. Field returns traced the fault to solder voids on the relay board. Batch K-9716-R was inspected and cleared. A firmware timing bug affected fewer than ten units and did not trigger a recall. (Source: 02_quality_bulletin.)
+
+**Q3. Tier-2 first response.** Tier-2 accounts get a first response within 7 hours. Tier-1 accounts get one within 14 hours. (Source: 04_support_handbook.)
+
+**Q4. Mesh pairing.** Firmware 4.14 introduced mesh pairing. It shipped in Q3 2025. (Source: 03_product_roadmap.)
+
+**Q5. New warehouse.** The new regional warehouse will be built in Kestrel Bay. The existing sample store stays in Ostrava Fen. (Source: 05_logistics_update.)
+
+**Contradictions between documents**
+
+1. **Maximum operating temperature of the line**
+   - 01_engineering_spec says 65 °C.
+   - 06_field_notes says 60 °C.
+2. **Tessera Pro launch month**
+   - 02_quality_bulletin says February.
+   - 04_support_handbook says January, "according to the current go-to-market calendar".
+
+I found no other conflicts. The documents are mostly repeated filler, so I extracted every sentence that wasn't boilerplate and compared those. Each of the five answers appears in only one document, so none of them is contradicted.

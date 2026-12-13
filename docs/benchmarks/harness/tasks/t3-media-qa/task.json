@@ -1,0 +1,9 @@
+{
+  "id": "t3-media-qa",
+  "title": "Media QA of a generated clip",
+  "seed": 303,
+  "prompt": "Quality-check the video file clip.mp4 in the current directory (about 30 seconds). Look for these defect types: audio dropouts (digital silence in the middle of the programme) and black video segments. Also measure the integrated loudness of the audio in LUFS. Report each defect with its start and end time in seconds (decimal). The verdict is PASS only if there are no defects, otherwise FAIL. Your final answer must be one JSON object and nothing else, in this shape: {\"verdict\": \"PASS|FAIL\", \"loudness_lufs\": -0.0, \"defects\": [{\"type\": \"silence|black_video\", \"start\": 0.0, \"end\": 0.0}]}",
+  "allowedTools": "Bash,Read,Glob",
+  "max_turns": 30,
+  "timeout_s": 900
+}

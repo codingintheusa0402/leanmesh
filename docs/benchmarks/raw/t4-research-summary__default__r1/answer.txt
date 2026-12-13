@@ -1,0 +1,17 @@
+**Tessera sensor line: brief**
+
+**Q1. Mk3 warm-up and certification.** The Mk3 needs 40 seconds of warm-up before its readings are valid. The older Mk2 needs 57 seconds. Certification CX-63194, issued by the Norvik Standards Board, covers the Mk3 (01_engineering_spec). The Mini's certification is CX-21886.
+
+**Q2. Recalled batch.** Batch K-1053-R was recalled. Field returns traced the fault to solder voids on the relay board, which is the root cause. Batch K-9716-R was inspected and cleared. A separate firmware timing bug affected fewer than ten units and did not trigger a recall (02_quality_bulletin).
+
+**Q3. Tier-2 first response.** Tier-2 accounts get a first response within 7 hours. Tier-1 accounts get one within 14 hours (04_support_handbook).
+
+**Q4. Mesh pairing.** Firmware 4.14 introduced mesh pairing and shipped in Q3 2025. Firmware 4.10 added the quieter fan profile (03_product_roadmap).
+
+**Q5. New warehouse.** The new regional warehouse will be built in Kestrel Bay. The existing sample store stays in Ostrava Fen (05_logistics_update).
+
+**Contradictions between documents**
+
+- **Maximum operating temperature of the line.** 01_engineering_spec says 65 °C. 06_field_notes says 60 °C. I can't tell from the documents which figure is correct.
+
+I found no other conflicts. The other figures I checked (warm-up time, certification ID, batch, response times, firmware release, warehouse city) each appear in only one document. The rest of each document is repetitive status filler. I located the facts by keyword and number searches rather than reading every line, so a contradiction phrased without those terms could have been missed.

@@ -1,0 +1,23 @@
+{
+  "old": "order_amount",
+  "new": "calculate_amount_due",
+  "untouched": {
+    "shopkit/__init__.py": "81c4a9b6e4562c4b21c71c6b14da1293f300ab902bf08f63db69ee681bd6ec49",
+    "shopkit/formats.py": "2f5e6d5d7d243359341a563cde91a1ec1ebc6b305392388cc40b06e930596c7c",
+    "shopkit/inventory.py": "1544f113b3a2d058836d909b78346ffc78d73b02d0a7517fcecd1379dc93fac5",
+    "shopkit/money.py": "d8b69acd4e58125dbe747f73f57e94da262d0ee6cd5f2e09cb059bc4c50e2fe2",
+    "shopkit/shipping.py": "229c45ee33df4e24afd52ca4f5faa1672a2dde8249d86686c40f369dd6436251",
+    "shopkit/taxes.py": "187189691b507aa9a585578c26e732942a6f1d0afc6523c2b53844c506f32e9a",
+    "shopkit/validators.py": "28e1ddc5cdb6894822c14fcff0eaf0106f5784df31bacb2907912daf36c98889",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_discounts.py": "5e6114682238c2d9bc5753949ba980dcaa5da200508a66b69a79fabc76b42b87",
+    "tests/test_misc.py": "d94a9f019f71ec5b8262938b781bdb3f8949a0665f4741466c5f7d2fbca73f60",
+    "tests/test_money.py": "2d76fc83ef38cf8e04fb17c812d86476af6b7b5edf0fb105b743c9f7e8612ce2",
+    "tests/test_orders.py": "e988b7879d9a22360f3bd3447e4d075d2345f9f1efed19d7b682609b5a6d6155",
+    "tests/test_taxes.py": "dc4cd4ed7834a68eec2ec3e08894d85d3f4531a25e32919693a77416fb0ba30c"
+  },
+  "bug_file": "shopkit/discounts.py",
+  "bug_text": "rounding=ROUND_DOWN",
+  "fix_text": "rounding=ROUND_HALF_UP",
+  "lines": 1052
+}

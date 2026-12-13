@@ -1,0 +1,22 @@
+{
+  "A4477": {
+    "arm": "leanmesh",
+    "run": 1,
+    "run_id": "t4-research-summary__leanmesh__r1"
+  },
+  "A4629": {
+    "arm": "default",
+    "run": 2,
+    "run_id": "t4-research-summary__default__r2"
+  },
+  "A7600": {
+    "arm": "leanmesh",
+    "run": 2,
+    "run_id": "t4-research-summary__leanmesh__r2"
+  },
+  "A9978": {
+    "arm": "default",
+    "run": 1,
+    "run_id": "t4-research-summary__default__r1"
+  }
+}

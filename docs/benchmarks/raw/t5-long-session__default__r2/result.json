@@ -1,0 +1,194 @@
+{
+  "arm": "default",
+  "cost_usd": 0.124921,
+  "duration_ms": 35895,
+  "first_request_overhead": 20484,
+  "init": {
+    "agents": 6,
+    "mcp_servers": 0,
+    "plugins": 4,
+    "skills": 20,
+    "slash_commands": 56,
+    "tools": 27
+  },
+  "is_error": false,
+  "main_agent_usage": {
+    "cache_creation": 13089,
+    "cache_read": 273414,
+    "input": 32,
+    "output": 4516
+  },
+  "model": "claude-sonnet-5-5",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "cache_creation": 13089,
+      "cache_read": 273414,
+      "cost_usd": 0.1249214,
+      "input": 32,
+      "output": 4516
+    }
+  },
+  "new_tokens": 17637,
+  "recomputed_usage": {
+    "cache_creation": 13089,
+    "cache_read": 273414,
+    "input": 32,
+    "output": 779
+  },
+  "run": 2,
+  "run_id": "t5-long-session__default__r2",
+  "session_ids": [
+    "4c947e06-5ad3-4ee8-81af-1eb9449997c8",
+    "4c947e06-5ad3-4ee8-81af-1eb9449997c8",
+    "4c947e06-5ad3-4ee8-81af-1eb9449997c8",
+    "4c947e06-5ad3-4ee8-81af-1eb9449997c8",
+    "4c947e06-5ad3-4ee8-81af-1eb9449997c8"
+  ],
+  "steps": [
+    {
+      "cost_usd": 0.0552451,
+      "duration_ms": 10594,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 8837,
+        "cache_read": 55151,
+        "input": 6,
+        "output": 1437
+      },
+      "result_events": 1,
+      "resumed": false,
+      "session_id": "4c947e06-5ad3-4ee8-81af-1eb9449997c8",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 3,
+      "usage": {
+        "cache_creation": 8837,
+        "cache_read": 55151,
+        "input": 6,
+        "output": 1437
+      }
+    },
+    {
+      "cost_usd": 0.027710000000000005,
+      "duration_ms": 10951,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 1620,
+        "cache_read": 68140,
+        "input": 8,
+        "output": 1440
+      },
+      "result_events": 1,
+      "resumed": true,
+      "session_id": "4c947e06-5ad3-4ee8-81af-1eb9449997c8",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 3,
+      "usage": {
+        "cache_creation": 1620,
+        "cache_read": 68140,
+        "input": 8,
+        "output": 1440
+      }
+    },
+    {
+      "cost_usd": 0.022308899999999993,
+      "duration_ms": 7294,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 1487,
+        "cache_read": 73049,
+        "input": 8,
+        "output": 904
+      },
+      "result_events": 1,
+      "resumed": true,
+      "session_id": "4c947e06-5ad3-4ee8-81af-1eb9449997c8",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 3,
+      "usage": {
+        "cache_creation": 1487,
+        "cache_read": 73049,
+        "input": 8,
+        "output": 904
+      }
+    },
+    {
+      "cost_usd": 0.015436500000000006,
+      "duration_ms": 5600,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 833,
+        "cache_read": 50925,
+        "input": 6,
+        "output": 700
+      },
+      "result_events": 1,
+      "resumed": true,
+      "session_id": "4c947e06-5ad3-4ee8-81af-1eb9449997c8",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 2,
+      "usage": {
+        "cache_creation": 833,
+        "cache_read": 50925,
+        "input": 6,
+        "output": 700
+      }
+    },
+    {
+      "cost_usd": 0.0042209,
+      "duration_ms": 1456,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 312,
+        "cache_read": 26149,
+        "input": 4,
+        "output": 35
+      },
+      "result_events": 1,
+      "resumed": true,
+      "session_id": "4c947e06-5ad3-4ee8-81af-1eb9449997c8",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 1,
+      "usage": {
+        "cache_creation": 312,
+        "cache_read": 26149,
+        "input": 4,
+        "output": 35
+      }
+    }
+  ],
+  "task": "t5-long-session",
+  "terminal_reason": "completed",
+  "timed_out": false,
+  "total_tokens": 291051,
+  "transcript_usage": {
+    "cache_creation": 13089,
+    "cache_read": 273414,
+    "input": 32,
+    "messages": 12,
+    "output": 4516
+  },
+  "turns": 12,
+  "usage": {
+    "cache_creation": 13089,
+    "cache_read": 273414,
+    "input": 32,
+    "output": 4516
+  },
+  "usage_source": "modelUsage of each call's last result event (sub-agents included)",
+  "wall_s": 39.4
+}

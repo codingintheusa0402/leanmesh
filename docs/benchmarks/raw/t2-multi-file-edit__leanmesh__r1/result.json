@@ -1,0 +1,90 @@
+{
+  "arm": "leanmesh",
+  "cost_usd": 0.051428,
+  "duration_ms": 5734,
+  "first_request_overhead": 21479,
+  "init": {
+    "agents": 9,
+    "mcp_servers": 0,
+    "plugins": 4,
+    "skills": 21,
+    "slash_commands": 57,
+    "tools": 27
+  },
+  "is_error": false,
+  "main_agent_usage": {
+    "cache_creation": 9702,
+    "cache_read": 80241,
+    "input": 8,
+    "output": 458
+  },
+  "model": "claude-sonnet-5-5",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "cache_creation": 9702,
+      "cache_read": 80241,
+      "cost_usd": 0.051428100000000004,
+      "input": 8,
+      "output": 458
+    }
+  },
+  "new_tokens": 10168,
+  "recomputed_usage": {
+    "cache_creation": 9702,
+    "cache_read": 80241,
+    "input": 8,
+    "output": 138
+  },
+  "run": 1,
+  "run_id": "t2-multi-file-edit__leanmesh__r1",
+  "session_ids": [
+    "fe701719-8567-485e-afd4-fc9de6502827"
+  ],
+  "steps": [
+    {
+      "cost_usd": 0.051428100000000004,
+      "duration_ms": 5734,
+      "exit_code": 0,
+      "is_error": false,
+      "main_agent_usage": {
+        "cache_creation": 9702,
+        "cache_read": 80241,
+        "input": 8,
+        "output": 458
+      },
+      "result_events": 1,
+      "resumed": false,
+      "session_id": "fe701719-8567-485e-afd4-fc9de6502827",
+      "subagent_messages": 0,
+      "terminal_reason": "completed",
+      "timed_out": false,
+      "turns": 5,
+      "usage": {
+        "cache_creation": 9702,
+        "cache_read": 80241,
+        "input": 8,
+        "output": 458
+      }
+    }
+  ],
+  "task": "t2-multi-file-edit",
+  "terminal_reason": "completed",
+  "timed_out": false,
+  "total_tokens": 90409,
+  "transcript_usage": {
+    "cache_creation": 9702,
+    "cache_read": 80241,
+    "input": 8,
+    "messages": 4,
+    "output": 458
+  },
+  "turns": 5,
+  "usage": {
+    "cache_creation": 9702,
+    "cache_read": 80241,
+    "input": 8,
+    "output": 458
+  },
+  "usage_source": "modelUsage of each call's last result event (sub-agents included)",
+  "wall_s": 6.4
+}

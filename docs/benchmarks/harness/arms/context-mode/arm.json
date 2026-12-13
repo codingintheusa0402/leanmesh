@@ -1,0 +1,1 @@
+{"name": "context-mode", "kind": "competitor", "tasks": ["t1-log-triage", "t4-research-summary"], "runs": 2, "stop_new_tokens": 300000, "mcp_config": null}

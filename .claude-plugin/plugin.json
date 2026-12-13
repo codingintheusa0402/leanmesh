@@ -1,0 +1,10 @@
+{
+  "name": "leanmesh",
+  "displayName": "LeanMesh",
+  "version": "1.0.0",
+  "description": "Lean context, capped and routed work, multi-session helpers and script QA gates for Claude Code",
+  "author": { "name": "LeanMesh contributors" },
+  "repository": "https://github.com/codingintheusa0402/leanmesh",
+  "license": "MIT",
+  "keywords": ["tokens", "budget", "qa-gates", "tmux", "workflow"]
+}
