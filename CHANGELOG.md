@@ -3,6 +3,12 @@
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- `leanmesh auto on | off | status`: opt-in Stop hook that refreshes a session over the context cap in a new tmux
+  window and switches only when the new session passes a quiz.
+- Refresh figures now state that they were measured in the private source setup, and are context size, not cost.
+
 ## [Unreleased]
 
 ### Added

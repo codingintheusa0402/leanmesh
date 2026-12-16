@@ -14,6 +14,25 @@ On short single tasks it saves little: 7.3% fewer tokens processed and 3.7% high
 
 *Left: `refresh_bars.py` drawing the median context sizes of 189 session refreshes from the published CSV (measured in the private setup LeanMesh was ported from, not with LeanMesh; context size, not cost). Right: the offline `log-triage` example (stub `claude`), where a role call is stopped at its token cap with exit code 3.*
 
+## Refresh by itself
+
+Opt in per project, inside tmux:
+
+```sh
+leanmesh auto on      # off again: leanmesh auto off
+```
+
+When a turn ends over `session_context_cap`, the old session writes a handoff, a new session starts in a new tmux
+window, is quizzed on the handoff there, and your view moves to it only if it passes. The old session stays open.
+
+- It never acts mid-turn, over unsent text, or while background tasks or scheduled wakeups exist.
+- It never answers a trust or permission question for you. If a step waits on one, it gives up and tells you.
+- On failure you keep the old session; it waits 30 minutes before retrying and stops after 3 failures.
+- `auto on` adds a Stop hook and one permission rule (edits under `.leanmesh/handoffs/`) to
+  `.claude/settings.local.json`; `auto off` and `uninstall` remove them.
+- Tested with a stand-in `claude` and one live end-to-end run. Whether it saves cost over Claude Code's own
+  auto-compact is **not measured yet**. Set the cap well above what a fresh session already holds.
+
 ## What the data says
 
 - **Refresh pays on big contexts, and only there.** In 189 session refreshes from the private source setup (not LeanMesh itself), sessions over 300K tokens went from

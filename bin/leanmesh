@@ -16,6 +16,7 @@ COMMANDS = {
     "relay": ("mesh/relay.py", [], "type a prompt into a named tmux pane when its input box is empty"),
     "cheatcard": ("mesh/cheatcard.py", [], "build CHEATCARD.md from the rulebook files and a handoff"),
     "refresh": ("mesh/refresh.py", [], "swap a long session for a fresh one"),
+    "auto": ("mesh/auto.py", [], "refresh by itself over the context cap: on | off | status"),
     "init": ("install/init.py", ["init"], "install the preset into a project (--project) or ~/.claude (--user)"),
     "uninstall": ("install/init.py", ["uninstall"], "reverse exactly what init recorded"),
     "tmux-guard": ("guards/tmux_kill_guard.py", [], "PreToolUse hook that refuses killing a shared tmux server"),

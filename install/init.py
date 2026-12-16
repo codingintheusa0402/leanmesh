@@ -307,6 +307,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     t = Target("user" if a.user else "project", a.dir)
     if a.action == "uninstall":
+        if not a.user and not a.dry_run:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mesh"))
+            import auto
+            if auto.turn_off(os.path.abspath(a.dir or os.getcwd())):
+                print("auto refresh hook removed")
         return uninstall(t, a.dry_run)
     ins = Installer(t, a.dry_run)
     if not a.no_rules:
