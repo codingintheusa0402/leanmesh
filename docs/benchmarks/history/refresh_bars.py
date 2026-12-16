@@ -54,6 +54,7 @@ def main(argv):
     rows = load()
     stats = summarize(rows)
     print("Context before and after a refresh: medians of %d real refreshes" % len(rows))
+    print("Private source setup, not LeanMesh. Context size, not cost.")
     if not animate:
         for label, n, b, a in stats:
             print("%s  -> %s" % (line(label, n, b, ""), "%s %8s  %+.0f%%" % (bar(a).ljust(WIDTH), format(a, ","), (a / b - 1) * 100)))

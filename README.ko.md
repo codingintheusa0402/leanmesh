@@ -1,22 +1,23 @@
 # LeanMesh
 
-긴 Claude Code 세션을 가볍게 유지합니다. 하드 토큰 상한, 모델 라우팅, 측정 기반 세션 리프레시(refresh), 스크립트 게이트를 제공합니다.
+긴 Claude Code 세션을 가볍게 유지합니다. 하드 토큰 상한, 모델 라우팅, 세션 리프레시(refresh), 스크립트 게이트를 제공합니다.
 
 English: [README.md](README.md) · 웹사이트: <https://codingintheusa0402.github.io/leanmesh/>
 
-실제 세션 리프레시 189건에서, 컨텍스트가 300K 토큰을 넘던 세션은 중앙값 401,095 토큰에서 164,802 토큰으로
-돌아왔고(−59%), 리프레시 비용을 중앙값 8.2턴 만에 회수했습니다([history/README.md](docs/benchmarks/history/README.md)).
+**LeanMesh의 원본인 비공개 환경에서 측정한**(LeanMesh 자체로 측정한 것이 아닙니다) 세션 리프레시 189건에서, 컨텍스트가
+300K 토큰을 넘던 세션은 중앙값 401,095 토큰에서 164,802 토큰으로 돌아왔습니다(−59%). 이는 컨텍스트 크기이며 비용이
+아닙니다. 처리 토큰 기준으로는 중앙값 8.2턴 만에 리프레시 분량을 회수했습니다([history/README.md](docs/benchmarks/history/README.md)).
 짧은 단일 작업에서는 절감 효과가 거의 없습니다. 기본 Claude Code보다 처리 토큰은 7.3% 적었지만 비용은 3.7% 높았습니다
 ([summary.md](docs/benchmarks/summary.md)).
 
-![터미널 녹화: 실제 세션 리프레시 189건의 리프레시 전후 컨텍스트 중앙값, 그리고 토큰 상한에서 중단되는 롤 호출](docs/assets/hero.gif)
+![터미널 녹화: 원본 비공개 환경의 세션 리프레시 189건의 리프레시 전후 컨텍스트 중앙값, 그리고 토큰 상한에서 중단되는 롤 호출](docs/assets/hero.gif)
 
-*왼쪽: 공개된 CSV로 `refresh_bars.py`를 실행해 실제 세션 리프레시 189건의 중앙값을 그린 화면. 오른쪽: 오프라인 `log-triage` 예제(스텁 `claude` 사용)에서 롤 호출이 토큰 상한에 걸려 exit code 3으로 중단되는 화면.*
+*왼쪽: 공개된 CSV로 `refresh_bars.py`를 실행해 세션 리프레시 189건의 컨텍스트 크기 중앙값을 그린 화면(LeanMesh가 아니라 원본 비공개 환경에서 측정, 비용이 아닌 컨텍스트 크기). 오른쪽: 오프라인 `log-triage` 예제(스텁 `claude` 사용)에서 롤 호출이 토큰 상한에 걸려 exit code 3으로 중단되는 화면.*
 
 ## 데이터가 말하는 것
 
-- **리프레시는 큰 컨텍스트에서만 이득입니다.** 실제 세션 리프레시 189건에서, 300K 토큰을 넘던 세션의 컨텍스트는
-  중앙값 401,095에서 164,802 토큰으로 줄었고(−59%), 리프레시 비용을 중앙값 8.2턴 만에 회수했습니다. 200K~300K
+- **리프레시는 큰 컨텍스트에서만 이득입니다.** 원본 비공개 환경(LeanMesh 자체가 아님)의 세션 리프레시 189건에서, 300K 토큰을 넘던 세션의 컨텍스트는
+  중앙값 401,095에서 164,802 토큰으로 줄었고(−59%, 비용이 아닌 크기), 처리 토큰 기준 중앙값 8.2턴 만에 리프레시 분량을 회수했습니다. 200K~300K
   구간의 손익분기 중앙값은 19.9턴이었습니다. 100K 미만에서는 리프레시 7건 중 7건이 컨텍스트를 오히려 키웠습니다
   ([history/README.md](docs/benchmarks/history/README.md)).
 - **짧은 작업: 얻을 것이 거의 없습니다.** 작은 벤치마크 작업 5개(같은 모델, 같은 프롬프트, 20회 실행)에서 LeanMesh는
@@ -102,7 +103,7 @@ cd docs/benchmarks/harness && python3 run.py --tasks t1,t2,t3,t4,t5 --arms defau
 719에서 2,418로 늘었으며([before_after.md](docs/benchmarks/history/before_after.md)), 감소는 첫 규칙이 적용되기
 전부터 시작됩니다. 인용하기 전에 [history/README.md](docs/benchmarks/history/README.md)의 주의 사항을 읽으십시오.
 
-실제 세션 리프레시, 리프레시 전 컨텍스트 크기별
+원본 비공개 환경(LeanMesh 아님)의 세션 리프레시, 리프레시 전 컨텍스트 크기별
 ([history/README.md](docs/benchmarks/history/README.md), 데이터: [refresh_events.csv](docs/benchmarks/history/refresh_events.csv)):
 
 | 리프레시 전 컨텍스트 | 리프레시 수 | 이전 중앙값 | 이후 중앙값 | 작아지지 않음 | 손익분기 중앙값 |
@@ -113,8 +114,8 @@ cd docs/benchmarks/harness && python3 run.py --tasks t1,t2,t3,t4,t5 --arms defau
 | 300K 초과 | 71 | 401,095 | 164,802 | 71건 중 1건 | 8.2턴 |
 
 리프레시 자체가 처리한 토큰은 중앙값 1,638,239였습니다([history/README.md](docs/benchmarks/history/README.md)).
-야간 스케줄로 시작된 리프레시는 컨텍스트를 줄이지 못하는 경우가 많았습니다. 그래서 LeanMesh는 컨텍스트 상한에서
-리프레시하며, 스케줄은 없습니다.
+야간 스케줄로 시작된 리프레시는 컨텍스트를 줄이지 못하는 경우가 많았습니다. 그래서 LeanMesh는 컨텍스트 상한을 기준으로
+동작하며, 스케줄은 없습니다.
 
 ## 제공 기능
 

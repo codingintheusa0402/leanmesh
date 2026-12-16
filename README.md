@@ -1,22 +1,23 @@
 # LeanMesh
 
-Keep long Claude Code sessions lean: hard token caps, model routing, measured refresh, script gates.
+Keep long Claude Code sessions lean: hard token caps, model routing, session refresh, script gates.
 
 한국어: [README.ko.md](README.ko.md) · Website: <https://codingintheusa0402.github.io/leanmesh/>
 
-In 189 real session refreshes, sessions over 300K tokens of context came back at a median 164,802 tokens, down from
-401,095 (−59%), and repaid the refresh in a median 8.2 turns ([history/README.md](docs/benchmarks/history/README.md)).
+In 189 session refreshes measured **in the private setup LeanMesh was ported from, not with LeanMesh itself**, sessions
+over 300K tokens of context came back at a median 164,802 tokens, down from 401,095 (−59%). That is context size, not
+cost. Counted in tokens processed, the refresh was repaid in a median 8.2 turns ([history/README.md](docs/benchmarks/history/README.md)).
 On short single tasks it saves little: 7.3% fewer tokens processed and 3.7% higher cost than default Claude Code
 ([summary.md](docs/benchmarks/summary.md)).
 
-![Terminal recording: medians of context before and after 189 real session refreshes, then a capped role call stopped at its token cap](docs/assets/hero.gif)
+![Terminal recording: medians of context before and after 189 session refreshes from the private source setup, then a capped role call stopped at its token cap](docs/assets/hero.gif)
 
-*Left: `refresh_bars.py` drawing the medians of 189 real session refreshes from the published CSV. Right: the offline `log-triage` example (stub `claude`), where a role call is stopped at its token cap with exit code 3.*
+*Left: `refresh_bars.py` drawing the median context sizes of 189 session refreshes from the published CSV (measured in the private setup LeanMesh was ported from, not with LeanMesh; context size, not cost). Right: the offline `log-triage` example (stub `claude`), where a role call is stopped at its token cap with exit code 3.*
 
 ## What the data says
 
-- **Refresh pays on big contexts, and only there.** In 189 real session refreshes, sessions over 300K tokens went from
-  a median 401,095 to 164,802 tokens of context (−59%) and repaid the refresh in a median 8.2 turns. Between 200K and
+- **Refresh pays on big contexts, and only there.** In 189 session refreshes from the private source setup (not LeanMesh itself), sessions over 300K tokens went from
+  a median 401,095 to 164,802 tokens of context (−59%, size, not cost) and repaid the refresh in a median 8.2 turns, counted in tokens processed. Between 200K and
   300K the median break-even was 19.9 turns. Under 100K, 7 of 7 refreshes made the context bigger
   ([history/README.md](docs/benchmarks/history/README.md)).
 - **Short tasks: little to gain.** On five small benchmark tasks (same model, same prompts, 20 runs), LeanMesh
@@ -103,7 +104,7 @@ Context per response, one user on one machine. Observational: nothing was held c
 decline starts before the first rule landed. Read the caveats in [history/README.md](docs/benchmarks/history/README.md)
 before quoting it.
 
-Real session refreshes, by context size before the refresh
+Session refreshes in the private source setup (not LeanMesh), by context size before the refresh
 ([history/README.md](docs/benchmarks/history/README.md), data: [refresh_events.csv](docs/benchmarks/history/refresh_events.csv)):
 
 | Context before | Refreshes | Median before | Median after | Did not get smaller | Median break-even |
@@ -114,7 +115,7 @@ Real session refreshes, by context size before the refresh
 | over 300K | 71 | 401,095 | 164,802 | 1 of 71 | 8.2 turns |
 
 A refresh itself processed a median of 1,638,239 tokens ([history/README.md](docs/benchmarks/history/README.md)).
-Refreshes started by a nightly schedule often did not shrink the context, so LeanMesh refreshes on a context cap and
+Refreshes started by a nightly schedule often did not shrink the context, so LeanMesh works from a context cap and
 has no schedule.
 
 ## What you get

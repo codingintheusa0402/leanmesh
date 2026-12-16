@@ -51,7 +51,8 @@ Milestones marked on the time axes (dates in 2026): 11-07 session refresh; 11-13
 
 ## Real session refreshes (`refresh_events.csv`)
 
-189 real session refreshes from the same single-user setup, 2026-11-07 to 2026-12-13. A refresh swaps a long session for
+189 real session refreshes from the same single-user setup, 2026-11-07 to 2026-12-13. That is the private setup
+LeanMesh was ported from: **these were not run with LeanMesh itself**, and the figures are context size, not cost. A refresh swaps a long session for
 a fresh one that loads a handoff. One row per refresh, with no names or ids.
 
 See the medians as bars: `python3 docs/benchmarks/history/refresh_bars.py` (standard library only; `--no-animate` prints the plain table).
