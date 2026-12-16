@@ -5,6 +5,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Project website (`docs/index.html`, served by GitHub Pages), social preview image and light/dark, desktop/iPhone screenshots under `docs/assets/`, and `docs/assets/render_site.py` to regenerate them.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

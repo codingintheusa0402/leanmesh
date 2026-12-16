@@ -2,7 +2,7 @@
 
 Keep long Claude Code sessions lean: hard token caps, model routing, measured refresh, script gates.
 
-한국어: [README.ko.md](README.ko.md)
+한국어: [README.ko.md](README.ko.md) · Website: <https://codingintheusa0402.github.io/leanmesh/>
 
 In 189 real session refreshes, sessions over 300K tokens of context came back at a median 164,802 tokens, down from
 401,095 (−59%), and repaid the refresh in a median 8.2 turns ([history/README.md](docs/benchmarks/history/README.md)).
@@ -228,6 +228,7 @@ for running many sessions. LeanMesh is the command-line preset and does not need
 - Maturity: the rules, role agents, session refresh and gate pattern were ported from a private setup in daily use for
   several weeks. The token watchdog, hard-capped role runner and cheat cards are days old. All of it was rewritten as
   standalone code for this release; it has unit tests but few users.
+- The plugin works in Claude Code; claude.ai's plugin directory refuses plugins that ship a `bin/` folder (the validator says so), and LeanMesh does.
 - Refresh's verify step runs in headless mode only.
 - macOS and Linux. Claude Code only.
 

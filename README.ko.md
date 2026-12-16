@@ -2,7 +2,7 @@
 
 긴 Claude Code 세션을 가볍게 유지합니다. 하드 토큰 상한, 모델 라우팅, 측정 기반 세션 리프레시(refresh), 스크립트 게이트를 제공합니다.
 
-English: [README.md](README.md)
+English: [README.md](README.md) · 웹사이트: <https://codingintheusa0402.github.io/leanmesh/>
 
 실제 세션 리프레시 189건에서, 컨텍스트가 300K 토큰을 넘던 세션은 중앙값 401,095 토큰에서 164,802 토큰으로
 돌아왔고(−59%), 리프레시 비용을 중앙값 8.2턴 만에 회수했습니다([history/README.md](docs/benchmarks/history/README.md)).
@@ -227,6 +227,7 @@ flowchart LR
 - 성숙도: 규칙, 롤 에이전트, 세션 리프레시, 게이트 패턴은 몇 주간 매일 쓰던 비공개 환경에서 옮겨 왔습니다.
   토큰 워치독, 하드 상한 롤 러너, 치트 카드는 만든 지 며칠밖에 되지 않았습니다. 이번 릴리스를 위해 모두 독립 실행형
   코드로 다시 작성했습니다. 단위 테스트는 있지만 사용자는 적습니다.
+- 플러그인은 Claude Code에서 동작합니다. claude.ai의 플러그인 디렉터리는 `bin/` 폴더가 있는 플러그인을 받지 않으며(검증기가 그렇게 알려 줍니다), LeanMesh에는 `bin/`이 있습니다.
 - 리프레시의 검증 단계는 헤드리스 모드에서만 실행됩니다.
 - macOS와 Linux. Claude Code 전용.
 

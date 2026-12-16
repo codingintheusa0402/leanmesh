@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeanMesh: keep long Claude Code sessions lean</title>
+<meta name="description" content="Hard token caps, model routing, measured session refresh and script gates for Claude Code. Dependency-free, MIT, with the benchmark data and its losses.">
+<meta property="og:title" content="LeanMesh">
+<meta property="og:description" content="Keep long Claude Code sessions lean: hard token caps, model routing, measured refresh, script gates.">
+<meta property="og:image" content="https://codingintheusa0402.github.io/leanmesh/assets/social-preview.png">
+<style>
+:root{--paper:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--hair:#d2d2d7;--blue:#0071e3;--link:#0066cc;--orange:#eb6834;--bar:rgba(245,245,247,.8);--code:#f0f0f3}
+@media (prefers-color-scheme:dark){:root{--paper:#000;--card:#1c1c1e;--ink:#f5f5f7;--ink2:#a1a1a6;--hair:#38383a;--blue:#2997ff;--link:#2997ff;--bar:rgba(0,0,0,.72);--code:#2c2c2e}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,"SF Pro Display","SF Pro KR","Apple SD Gothic Neo",Pretendard,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
+.bar div{max-width:980px;margin:0 auto;padding:0 22px;height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar b{font-weight:600;letter-spacing:-.01em}
+.bar nav{display:flex;gap:20px;font-size:14px}
+.bar nav a{color:var(--ink2)}.bar nav a:hover{color:var(--ink);text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:0 22px 80px}
+.hero{padding:88px 0 40px;text-align:center}
+h1{font-size:clamp(40px,8vw,80px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px;font-weight:700}
+.lead{font-size:clamp(19px,3vw,26px);color:var(--ink2);max-width:720px;margin:0 auto;line-height:1.35}
+.cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:980px;background:var(--blue);color:#fff;font-size:17px}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.o{background:transparent;color:var(--link);border:1px solid var(--link)}
+h2{font-size:clamp(30px,5vw,48px);letter-spacing:-.025em;line-height:1.1;margin:72px 0 14px;font-weight:700}
+.sub{color:var(--ink2);font-size:19px;max-width:700px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border-radius:18px;padding:26px}
+.num{font-size:clamp(36px,6vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.num.o{color:var(--orange)}.num.b{color:var(--blue)}
+.card p{margin:10px 0 0;color:var(--ink2);font-size:15px;line-height:1.45}
+pre{background:var(--code);border-radius:14px;padding:16px 18px;overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:14px 0}
+code{font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:1px 6px;border-radius:6px}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;font-size:15px}
+th,td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--hair)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+tr:last-child td{border-bottom:0}
+.loss{color:#ff3b30}.win{color:#248a3d}
+@media (prefers-color-scheme:dark){.win{color:#30d158}}
+.tw{overflow-x:auto;border-radius:18px}
+.note{color:var(--ink2);font-size:14px;margin-top:12px}
+img{max-width:100%;height:auto;border-radius:14px;display:block}
+ul.feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+ul.feat li{background:var(--card);border-radius:18px;padding:22px}
+ul.feat b{display:block;margin-bottom:4px}
+ul.feat span{color:var(--ink2);font-size:15px}
+footer{max-width:980px;margin:0 auto;padding:30px 22px 60px;color:var(--ink2);font-size:13px;border-top:1px solid var(--hair)}
+@media (max-width:760px){.grid,ul.feat{grid-template-columns:1fr}.bar nav{gap:14px}.hero{padding:56px 0 24px}th,td{padding:11px 10px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="bar"><div><b>LeanMesh</b><nav><a href="#data">Data</a><a href="#install">Install</a><a href="#bench">Benchmark</a><a href="https://github.com/codingintheusa0402/leanmesh">GitHub</a></nav></div></div>
+<main>
+<section class="hero">
+<h1>Keep long sessions lean.</h1>
+<p class="lead">Hard token caps, model routing, measured session refresh and script gates for Claude Code. Python standard library only. It publishes its own losses.</p>
+<div class="cta"><a class="btn" href="#install">Install</a><a class="btn o" href="https://github.com/codingintheusa0402/leanmesh">View on GitHub</a></div>
+</section>
+
+<section id="data">
+<h2>What the data says.</h2>
+<p class="sub">Two results, one real-world and one controlled. Both are in the repository with the raw data and the scripts.</p>
+<div class="grid">
+<div class="card"><div class="num b">−59%</div><p>Median context of sessions over 300K tokens after a refresh: 401,095 down to 164,802. It repaid the refresh in a median 8.2 turns. 189 real refreshes in total.</p></div>
+<div class="card"><div class="num o">−7.3%</div><p>Tokens processed on five short tasks versus default Claude Code, same model, 20 runs. Cost went up 3.7%. Short tasks are where it helps least.</p></div>
+<div class="card"><div class="num">7 of 7</div><p>Refreshes of sessions under 100K made the context bigger. That is why LeanMesh refreshes on a context cap and has no schedule.</p></div>
+</div>
+<p class="note">Sources: <a href="https://github.com/codingintheusa0402/leanmesh/blob/main/docs/benchmarks/history/README.md">history/README.md</a>, <a href="https://github.com/codingintheusa0402/leanmesh/blob/main/docs/benchmarks/summary.md">summary.md</a>. One user, one machine, observational for the refresh data.</p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="benchmarks/history/context_per_turn_dark.png"><img alt="Weekly main-session context per response for one user, falling from week 40 to week 50" src="benchmarks/history/context_per_turn_light.png"></picture></p>
+</section>
+
+<section id="install">
+<h2>One command.</h2>
+<p class="sub">macOS or Linux. Needs Python 3.9+ and the <code>claude</code> CLI. Optional: tmux and ffmpeg.</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/codingintheusa0402/leanmesh/main/install/install.sh | sh</code></pre>
+<p class="note">It clones the repository, links <code>leanmesh</code> into <code>~/.local/bin</code> and runs <code>leanmesh init --project</code>. <code>leanmesh uninstall</code> reverses exactly what it wrote.</p>
+</section>
+
+<section id="parts">
+<h2>What you get.</h2>
+<ul class="feat">
+<li><b>Hard caps</b><span><code>run-role</code> stops a headless call the moment its token cap is passed.</span></li>
+<li><b>Model routing</b><span>Three worker sub-agents with an escalation protocol, and role cards.</span></li>
+<li><b>Measured refresh</b><span>Handoff, cheat card and a verified fresh session, triggered by a context cap.</span></li>
+<li><b>Script gates</b><span>Media, file and publish checks whose exit code decides. A gate that did not run is a failure.</span></li>
+<li><b>Usage reader</b><span>Deduplicated token totals from your own transcripts, by day, session or model.</span></li>
+<li><b>Guards</b><span>A hook that refuses to kill a shared tmux server, and a secret masker.</span></li>
+</ul>
+</section>
+
+<section id="bench">
+<h2>The benchmark, with the losses.</h2>
+<p class="sub">Five tasks, two arms, two runs each, same model. Negative is fewer tokens, lower cost, less time.</p>
+<div class="tw"><table>
+<tr><th>Task</th><th>Tokens</th><th>Cost</th><th>Time</th><th>Result</th></tr>
+<tr><td>Log triage</td><td>+3.7%</td><td>+6.5%</td><td>+3.9%</td><td class="loss">Loss</td></tr>
+<tr><td>Multi-file edit</td><td>+4.1%</td><td>+6.7%</td><td>−4.2%</td><td class="loss">Loss</td></tr>
+<tr><td>Media QA</td><td>−13.5%</td><td>−8.7%</td><td>−37.5%</td><td class="win">Win</td></tr>
+<tr><td>Research summary</td><td>−29.9%</td><td>+20.8%</td><td>−37.6%</td><td>Mixed</td></tr>
+<tr><td>Five-step long session</td><td>+2.3%</td><td>−5.5%</td><td>−14.0%</td><td>Tie</td></tr>
+<tr><td><b>Overall</b></td><td><b>−7.3%</b></td><td><b>+3.7%</b></td><td><b>−20.0%</b></td><td><b>Break-even</b></td></tr>
+</table></div>
+<p class="note">Not measured: other token-saving tools, very large inputs, sessions long enough to hit the refresh cap. Full write-up in <a href="https://github.com/codingintheusa0402/leanmesh/blob/main/docs/benchmarks/REPORT.md">REPORT.md</a>.</p>
+</section>
+</main>
+<footer>LeanMesh is MIT licensed. It makes no network calls of its own and has no telemetry. <a href="https://github.com/codingintheusa0402/leanmesh">Source and data</a> · <a href="https://github.com/codingintheusa0402/leanmesh/blob/main/README.ko.md">한국어</a></footer>
+</body>
+</html>
