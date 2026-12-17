@@ -331,7 +331,7 @@ def run_claude(args, cfg, stdin_text=None, cap=None, timeout=None, cwd=None):
         usage = {k: sum(int(u.get(k) or 0) for u in per_msg.values()) for k in USAGE_KEYS}
     return {"rc": p.returncode, "text": str(final.get("result") or ""), "usage": usage, "killed": state["killed"],
             "num_turns": final.get("num_turns"), "is_error": bool(final.get("is_error")) or p.returncode != 0,
-            "stderr": "".join(err)[-2000:]}
+            "cost_usd": final.get("total_cost_usd"), "stderr": "".join(err)[-2000:]}
 
 
 def report_call(cfg, project_dir, role, model, res, **extra):
@@ -341,7 +341,7 @@ def report_call(cfg, project_dir, role, model, res, **extra):
     u = res["usage"]
     row = dict(role=role, model=model, input=u["input_tokens"], output=u["output_tokens"],
                cache_creation=u["cache_creation_input_tokens"], cache_read=u["cache_read_input_tokens"],
-               turns=res.get("num_turns"), **extra)
+               turns=res.get("num_turns"), cost_usd=res.get("cost_usd"), **extra)
     row = watch.log_row(row, project_dir, cfg)
     print(json.dumps({"leanmesh_usage": row}), file=sys.stderr)
     return row
