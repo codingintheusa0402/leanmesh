@@ -1,0 +1,5 @@
+arm,run,model,score,cost_usd,new_tokens,cache_read_tokens,refreshes,compactions,wall_seconds,peak_context,note
+default,1,claude-sonnet-5-5,1.0,2.62,313192,12656606,0,0,492,304665,
+default,2,claude-sonnet-5-5,1.0,3.14,304698,13238216,0,0,415,315518,
+leanmesh,1,claude-sonnet-5-5,1.0,2.67,310278,13621785,0,0,477,307812,"2026-12-17T12:15:08+09:00 LeanMesh: not refreshed, keeping this session: the new session failed the quiz (1 of 4 wrong). Next try in 30 minutes at the earliest."
+leanmesh,2,claude-sonnet-5-5,1.0,2.35,331836,7998759,2,0,716,159452,

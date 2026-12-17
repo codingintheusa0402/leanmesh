@@ -1,4 +1,5 @@
 """auto refresh: hook decisions, install/undo, and the whole swap against a stand-in claude in a private tmux server."""
+import glob
 import io
 import json
 import os
@@ -200,6 +201,7 @@ class AutoSwapTest(CoreCase):
         self.assertEqual(self.refresh([True, False, True]), 1)
         self.assertEqual(len(self.windows()), 1)
         self.assertIn("failed the quiz", self.note())
+        self.assertTrue(glob.glob(os.path.join(self.proj, ".leanmesh", "handoffs", "*", "quiz.json")))
 
     def test_untrusted_folder_is_reported_not_answered(self):
         self.set_mode("untrusted")

@@ -1,8 +1,12 @@
 # LeanMesh
 
-Keep long Claude Code sessions lean: hard token caps, model routing, session refresh, script gates.
+Claude Code sessions that hand off to a fresh session before they get expensive, and switch only after the new one passes a quiz. Plus hard token caps, model routing and script gates.
 
 한국어: [README.ko.md](README.ko.md) · Website: <https://codingintheusa0402.github.io/leanmesh/>
+
+In a 24-module test job, the LeanMesh run that refreshed itself cost $2.35, against $2.62 and $3.14 for two default
+Claude Code runs, with the same score (104 of 104 checks). It also took 58% longer, and in the other LeanMesh run the
+quiz blocked the refresh, so nothing was saved. Four runs: an early result, not proof ([LONG.md](docs/benchmarks/LONG.md)).
 
 In 189 session refreshes measured **in the private setup LeanMesh was ported from, not with LeanMesh itself**, sessions
 over 300K tokens of context came back at a median 164,802 tokens, down from 401,095 (−59%). That is context size, not
@@ -30,8 +34,10 @@ window, is quizzed on the handoff there, and your view moves to it only if it pa
 - On failure you keep the old session; it waits 30 minutes before retrying and stops after 3 failures.
 - `auto on` adds a Stop hook and one permission rule (edits under `.leanmesh/handoffs/`) to
   `.claude/settings.local.json`; `auto off` and `uninstall` remove them.
-- Tested with a stand-in `claude` and one live end-to-end run. Whether it saves cost over Claude Code's own
-  auto-compact is **not measured yet**. Set the cap well above what a fresh session already holds.
+- Measured once so far ([LONG.md](docs/benchmarks/LONG.md)): the run that refreshed cost 10% and 25% less than the
+  two default runs with the same score, and took 58% longer; in the other run the quiz blocked the refresh. When that
+  happens, `quiz.json` next to the handoff shows the questions, answers and grades.
+- Set the cap well above what a fresh session already holds.
 
 ## What the data says
 
@@ -39,6 +45,9 @@ window, is quizzed on the handoff there, and your view moves to it only if it pa
   a median 401,095 to 164,802 tokens of context (−59%, size, not cost) and repaid the refresh in a median 8.2 turns, counted in tokens processed. Between 200K and
   300K the median break-even was 19.9 turns. Under 100K, 7 of 7 refreshes made the context bigger
   ([history/README.md](docs/benchmarks/history/README.md)).
+- **Long session, refreshed by LeanMesh: cheaper in the one run where it fired.** $2.35 against $2.62 and $3.14,
+  38% fewer cached tokens read, same score, 58% more wall time. The other run did not refresh. Two default runs with
+  almost the same tokens differ by 20% in cost, so this is inside the noise ([LONG.md](docs/benchmarks/LONG.md)).
 - **Short tasks: little to gain.** On five small benchmark tasks (same model, same prompts, 20 runs), LeanMesh
   processed 7.3% fewer tokens than default Claude Code but cost 3.7% more, and two of the five tasks were losses
   ([summary.md](docs/benchmarks/summary.md)).
@@ -241,7 +250,7 @@ for running many sessions. LeanMesh is the command-line preset and does not need
 
 - Not measured: other token-saving tools (context-mode, ruflo) were not run through this harness.
 - Not measured: tasks with very large inputs.
-- Not measured: sessions long enough to hit the refresh cap. In the benchmark the cap never triggered.
+- The long-session result is 2 runs per arm on one synthetic job, and default Claude Code never compacted in it (its context window was 1,000,000 tokens). Not measured: refresh against auto-compact, longer jobs, other models.
 - Not measured: more than 2 runs per cell, so small differences may not repeat.
 - The real-history and refresh data come from one user's setup. They are observational.
 - Only 2 real refreshes used a cheat card. That is too few to conclude anything.

@@ -235,8 +235,10 @@ def quiz(proj, cfg, new_sid, new_pane, card_file, handoff):
     if not isinstance(results, list) or not results:
         raise Stop("could not grade the quiz")
     wrong = [r for r in results if not r.get("correct")]
+    detail = os.path.join(os.path.dirname(handoff), "quiz.json")
+    lm.save_json(detail, {"questions": qs[:5], "answers": answers, "results": results})
     if wrong:
-        raise Stop("the new session failed the quiz (%d of %d wrong)" % (len(wrong), len(results)))
+        raise Stop("the new session failed the quiz (%d of %d wrong; details in %s)" % (len(wrong), len(results), detail))
 
 
 def swap(proj, cfg, sid, transcript, pane, mode):

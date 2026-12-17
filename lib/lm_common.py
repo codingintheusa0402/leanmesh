@@ -14,7 +14,7 @@ import threading
 import time
 from datetime import datetime, timedelta
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Every config key and its built-in default. leanmesh.example.json mirrors this table (a test keeps them in sync).

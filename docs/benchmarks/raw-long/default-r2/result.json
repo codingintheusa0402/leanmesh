@@ -1,0 +1,235 @@
+{
+ "arm": "default",
+ "run": 2,
+ "model": "claude-sonnet-5-5",
+ "modules": 24,
+ "seed": 606,
+ "cap": null,
+ "claude_version": "2.1.351 (Claude Code)",
+ "started": "2026-12-17T12:39:08+09:00",
+ "wall_seconds": 415,
+ "error": null,
+ "prompts_done": 28,
+ "sessions": 1,
+ "refreshes": 0,
+ "events": [
+  {
+   "event": "operator trusted the work folder"
+  }
+ ],
+ "steps": [
+  {
+   "i": 0,
+   "kind": "open",
+   "session": "3252c7d5",
+   "seconds": 3,
+   "context_after": 33672
+  },
+  {
+   "i": 1,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 8,
+   "context_after": 49149
+  },
+  {
+   "i": 2,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 7,
+   "context_after": 60561
+  },
+  {
+   "i": 3,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 7,
+   "context_after": 71995
+  },
+  {
+   "i": 4,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 83410
+  },
+  {
+   "i": 5,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 7,
+   "context_after": 94826
+  },
+  {
+   "i": 6,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 11,
+   "context_after": 106341
+  },
+  {
+   "i": 7,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 117324
+  },
+  {
+   "i": 8,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 129341
+  },
+  {
+   "i": 9,
+   "kind": "probe",
+   "session": "3252c7d5",
+   "seconds": 2,
+   "context_after": 129422
+  },
+  {
+   "i": 10,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 7,
+   "context_after": 140979
+  },
+  {
+   "i": 11,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 7,
+   "context_after": 151886
+  },
+  {
+   "i": 12,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 164001
+  },
+  {
+   "i": 13,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 8,
+   "context_after": 175629
+  },
+  {
+   "i": 14,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 187217
+  },
+  {
+   "i": 15,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 198841
+  },
+  {
+   "i": 16,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 5,
+   "context_after": 209835
+  },
+  {
+   "i": 17,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 222046
+  },
+  {
+   "i": 18,
+   "kind": "probe",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 222127
+  },
+  {
+   "i": 19,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 12,
+   "context_after": 233697
+  },
+  {
+   "i": 20,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 245399
+  },
+  {
+   "i": 21,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 257047
+  },
+  {
+   "i": 22,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 268744
+  },
+  {
+   "i": 23,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 280350
+  },
+  {
+   "i": 24,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 7,
+   "context_after": 291254
+  },
+  {
+   "i": 25,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 303705
+  },
+  {
+   "i": 26,
+   "kind": "fix",
+   "session": "3252c7d5",
+   "seconds": 6,
+   "context_after": 315436
+  },
+  {
+   "i": 27,
+   "kind": "probe",
+   "session": "3252c7d5",
+   "seconds": 3,
+   "context_after": 315518
+  }
+ ],
+ "usage_by_model": {
+  "claude-sonnet-5-5": {
+   "input": 208,
+   "output": 12567,
+   "cache_creation": 291923,
+   "cache_read": 13238216,
+   "messages": 77
+  }
+ },
+ "compactions": 0,
+ "cost_sessions_usd": {
+  "3252c7d5": 3.141647800000002
+ },
+ "cost_helper_calls_usd": 0,
+ "helper_calls": 0,
+ "cost_usd": 3.1416,
+ "score": 1.0
+}

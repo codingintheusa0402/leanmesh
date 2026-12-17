@@ -3,8 +3,11 @@
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.1.0 (2026-12-17)
 
+- Long-session benchmark with its plan published before the first run: `docs/benchmarks/LONG.md`.
+- A blocked refresh now leaves `quiz.json` (questions, answers, grades) next to the handoff.
+- Helper calls log the cost the CLI reports.
 - `leanmesh auto on | off | status`: opt-in Stop hook that refreshes a session over the context cap in a new tmux
   window and switches only when the new session passes a quiz.
 - Refresh figures now state that they were measured in the private source setup, and are context size, not cost.
