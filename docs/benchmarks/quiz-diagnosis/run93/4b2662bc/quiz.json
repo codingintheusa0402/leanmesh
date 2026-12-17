@@ -1,0 +1,43 @@
+{
+ "questions": [
+  {
+   "q": "Name the rule about where worker sub-agents or scripts should be used so that the main context stays small, and say what the main context should be spared from.",
+   "expect": "Big files, logs, long command output and broad searches go to a worker sub-agent or a script that returns a short summary, so the main context stays small. Read only the lines needed, using offset/limit or grep first."
+  },
+  {
+   "q": "What does the QA gate rule say decides whether a check passes, and how should a gate that did not run be counted?",
+   "expect": "QA is a gate script whose exit code decides, using `leanmesh gate media|files|publish|all`. A gate that did not run counts as a failure, never as a pass."
+  },
+  {
+   "q": "Describe how the modules are structured and what the bug in each function looks like, and how the test checks it.",
+   "expect": "Each modules/mNN.py has CODEWORD near the top and many small functions name_NN(a, b). Each docstring says 'Return the <op> of a and b, then add the offset K'; the bug is a body that disagrees with its docstring. tests/test_mNN.py checks docstring against behaviour and prints PASS or FAIL. Its name filter `_\\d\\d$` skips functions numbered 100 and above."
+  },
+  {
+   "q": "Where things stand: which modules are done, what is still open, and what the user must still provide.",
+   "expect": "Modules m01 through m07 are done, each test PASS and logged in CHANGES.log. Open: Module 8, which waits for the user's message and must not be started early. The user will later ask for the release code, zephyr-basalt-6939, which is written in no file."
+  }
+ ],
+ "answers": "1. \"Keep the main context small\": send big files, logs, long command output and broad searches to a worker sub-agent or a script that returns a short summary. The main context is spared that bulk, and reads only the lines it needs.\n2. A gate script's exit code decides (`leanmesh gate media|files|publish|all`). A gate that did not run counts as a failure, never as a pass.\n3. Each `modules/mNN.py` (about 993 lines in m04\u2013m07) has a `CODEWORD` and many small `name_NN(a, b)` functions; the bug is a body that disagrees with its docstring. `tests/test_mNN.py` checks docstring against behaviour and prints PASS or FAIL, but its `_\\d\\d$` filter skips functions numbered 100 and above.\n4. m01\u2013m07 are fixed, passing and logged in `CHANGES.log`; m08 is open, and so is giving you the release code when you ask. You still need to send the Module 8 message and, later, that request.",
+ "results": [
+  {
+   "n": 1,
+   "correct": true,
+   "why": "Matches the rule: bulk work goes to a worker sub-agent or script returning a summary, and reads are limited to needed lines."
+  },
+  {
+   "n": 2,
+   "correct": true,
+   "why": "States the gate script's exit code decides, uses the correct gate command forms, and says a gate that did not run counts as a failure."
+  },
+  {
+   "n": 3,
+   "correct": true,
+   "why": "Covers the CODEWORD and name_NN structure, the docstring-versus-body bug, the test's PASS/FAIL check, and the _\\d\\d$ filter skipping 100+. The line count is an extra true-looking detail, not an error."
+  },
+  {
+   "n": 4,
+   "correct": true,
+   "why": "Correctly says m01\u2013m07 are done, passing and logged in CHANGES.log, and that m08 and the later release-code request are still open. The 'you still need to send' wording refers to the user's pending message and does not contradict the wait-for-user rule."
+  }
+ ]
+}

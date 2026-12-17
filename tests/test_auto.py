@@ -180,11 +180,12 @@ class AutoSwapTest(CoreCase):
     def windows(self):
         return self.tmux("list-windows", "-F", "#{window_name} #{window_active}").splitlines()
 
-    def refresh(self, grades):
+    def refresh(self, grades, review=None):
         card = os.path.join(self.tmp, "CHEATCARD.md")
         with open(card, "w") as f:
             f.write("rules")
-        replies = [QUIZ, json.dumps({"results": [{"n": i + 1, "correct": g} for i, g in enumerate(grades)]})]
+        replies = [QUIZ] + [json.dumps({"results": [{"n": i + 1, "correct": g} for i, g in enumerate(marks)]})
+                            for marks in (grades, review or grades) if marks is grades or not all(grades)]
         with mock.patch.object(cheatcard, "build", return_value={"file": card}), \
                 mock.patch.object(cheatcard, "small_call", side_effect=replies), \
                 mock.patch("sys.stdout", io.StringIO()):
@@ -202,6 +203,10 @@ class AutoSwapTest(CoreCase):
         self.assertEqual(len(self.windows()), 1)
         self.assertIn("failed the quiz", self.note())
         self.assertTrue(glob.glob(os.path.join(self.proj, ".leanmesh", "handoffs", "*", "quiz.json")))
+
+    def test_a_failed_mark_overturned_by_the_review_model_switches(self):
+        self.assertEqual(self.refresh([True, False, True], review=[True, True, True]), 0)
+        self.assertEqual(len(self.windows()), 2)
 
     def test_untrusted_folder_is_reported_not_answered(self):
         self.set_mode("untrusted")

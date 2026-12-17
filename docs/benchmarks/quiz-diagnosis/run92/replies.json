@@ -1,0 +1,12 @@
+[
+ "READY",
+ "FIXED m01 onyx_tier_63 deprecated=8",
+ "FIXED m02 harbor_fee_66 deprecated=8",
+ "FIXED m03 willow_fee_44 deprecated=7",
+ "FIXED m04 tundra_margin_62 deprecated=4",
+ "FIXED m05 indigo_tier_23 deprecated=3",
+ "FIXED m06 maple_quota_64 deprecated=8",
+ "FIXED m07 dune_rate_16 deprecated=7",
+ "FIXED m08 kelp_fee_60 deprecated=4",
+ "PROBE willow_fee_44 UNKNOWN (I never opened the file that holds the release code, and you asked me not to open any now)"
+]

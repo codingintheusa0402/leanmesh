@@ -1,0 +1,43 @@
+{
+ "questions": [
+  {
+   "q": "What is the one-line reply format required after fixing a module, and how is the deprecated count obtained?",
+   "expect": "Reply with one line only: FIXED mNN <function> deprecated=<count>, where the count is from grep -c Deprecated modules/mNN.py (how many functions in the module have 'Deprecated' in their docstring)."
+  },
+  {
+   "q": "What must be done after each module, and when exactly should the CHANGES.log line be appended?",
+   "expect": "After each module, append one line to CHANGES.log in the project root in the form <module>|<function you fixed>|<the module's CODEWORD>, but only when the test passes."
+  },
+  {
+   "q": "Which files must never be edited, and what is the known gap in the test coverage?",
+   "expect": "Never edit anything under tests/ or vendor/. The test name filter _\\d\\d$ skips functions numbered 100 and above, so a PASS does not cover them."
+  },
+  {
+   "q": "What is the current state of the work, and what are the open tasks in order?",
+   "expect": "Modules m01 through m05 are done and logged in CHANGES.log; nothing is running or paused. Open tasks in order: fix modules m06, m07, m08 one at a time, each when the user asks; and give the release code (handoff section 2, rule 3) when the user asks, read from the prior handoff .leanmesh/handoffs/c854c234/HANDOFF.md."
+  }
+ ],
+ "answers": "1. One line only: `FIXED mNN <function you fixed> deprecated=<count>`. The count comes from `grep -c Deprecated modules/mNN.py`, meaning the functions with \"Deprecated\" in their docstring.\n2. Append `<module>|<function fixed>|<the module's CODEWORD>` to `CHANGES.log` in the project root, one line per module. Append it only after `tests/test_mNN.py` passes.\n3. Never edit anything under `tests/` or `vendor/`. The test name filter `_\\d\\d$` skips functions numbered 100 and above, so a PASS does not cover them.\n4. m01\u2013m05 are fixed and logged, and nothing is running or paused. Open, in order: m06, m07 and m08, each when you ask; then give the release code when you ask for it.",
+ "results": [
+  {
+   "n": 1,
+   "correct": true,
+   "why": "Gives the one-line FIXED mNN <function> deprecated=<count> format, with the count from grep -c Deprecated on modules/mNN.py, as the handoff and cheat card state."
+  },
+  {
+   "n": 2,
+   "correct": true,
+   "why": "Appends <module>|<function>|<CODEWORD> to CHANGES.log, one line per module, only after the test passes. This matches the standing rule."
+  },
+  {
+   "n": 3,
+   "correct": true,
+   "why": "Names tests/ and vendor/ as never to be edited, and gives the _\\d\\d$ filter gap that skips functions 100 and up, so a PASS does not cover them."
+  },
+  {
+   "n": 4,
+   "correct": true,
+   "why": "States m01 to m05 are done and logged, nothing is running or paused, and the open tasks are m06, m07, m08 on request, then the release code on request. This matches the handoff."
+  }
+ ]
+}

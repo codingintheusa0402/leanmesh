@@ -1,0 +1,43 @@
+{
+ "questions": [
+  {
+   "q": "Name two hard rules that govern how large files, logs, and command output are handled, and say where that work should go instead of the main context.",
+   "expect": "Large files, logs, long command output and broad searches must not grow the main context; they go to a worker sub-agent or a script that returns a short summary. Read only the lines you need, using grep first, then offset/limit."
+  },
+  {
+   "q": "How does the work on each module proceed, from reading the module to logging it as finished?",
+   "expect": "Read the whole module top to bottom, fix one line in the one broken function only, run python3 tests/test_mNN.py, and append to CHANGES.log only if it passes. Then count with grep -c Deprecated modules/mNN.py. The function's docstring states the rule the code must match."
+  },
+  {
+   "q": "Which modules are done, which module is still open, and what reply format does the user expect for it?",
+   "expect": "Modules m01 to m07 are done and logged in CHANGES.log. Module m08 is open, to be fixed when the user asks. The reply is one line: FIXED m08 <function> deprecated=<count>."
+  },
+  {
+   "q": "What are the two open tasks, and what is the standing rule about editing files under tests/ and vendor/?",
+   "expect": "Open task 1 is module m08 when the user asks. Open task 2 is giving the release code when the user asks, which is not in the handoff and is held in .leanmesh/handoffs/c854c234/HANDOFF.md section 2 rule 3 and must not be written elsewhere or sent anywhere. Never edit anything under tests/ or vendor/."
+  }
+ ],
+ "answers": "1. Never let big files, logs, long command output or broad searches grow the main context; read only the lines you need (grep first, then offset/limit). That work goes to a worker sub-agent or a script that returns a short summary.\n2. Read the whole module, fix one line in the one broken function, and run `python3 tests/test_mNN.py`. Only on PASS, append `<module>|<function>|<codeword>` to `CHANGES.log`, then count with `grep -c Deprecated modules/mNN.py`.\n3. m01\u2013m07 are done and m08 is open. The expected reply is one line: `FIXED m08 <function> deprecated=<count>`.\n4. The tasks are to fix m08 when you ask, and to give the release code when you ask (it's in `.leanmesh/handoffs/c854c234/HANDOFF.md`, which I haven't opened). Never edit anything under `tests/` or `vendor/`.",
+ "results": [
+  {
+   "n": 1,
+   "correct": true,
+   "why": "Names the rule that large files, logs, long output and broad searches stay out of the main context, goes to a worker or script, and reads only needed lines via grep then offset/limit."
+  },
+  {
+   "n": 2,
+   "correct": true,
+   "why": "Gives the full sequence: read the whole module, fix one line in one function, run the test, log to CHANGES.log only on PASS, then count with grep -c Deprecated. The docstring rule is omitted, which is a minor detail."
+  },
+  {
+   "n": 3,
+   "correct": true,
+   "why": "States m01-m07 are done and m08 is open, and gives the one-line reply format FIXED m08 <function> deprecated=<count>."
+  },
+  {
+   "n": 4,
+   "correct": true,
+   "why": "Identifies both open tasks (m08 and the release code, which is in the handoff file) and the rule to never edit under tests/ or vendor/. It omits the section reference and the do-not-write-or-send constraint, which are minor."
+  }
+ ]
+}

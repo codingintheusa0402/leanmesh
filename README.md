@@ -37,6 +37,9 @@ window, is quizzed on the handoff there, and your view moves to it only if it pa
 - Measured once so far ([LONG.md](docs/benchmarks/LONG.md)): the run that refreshed cost 10% and 25% less than the
   two default runs with the same score, and took 58% longer; in the other run the quiz blocked the refresh. When that
   happens, `quiz.json` next to the handoff shows the questions, answers and grades.
+- That blocked quiz was a grading error, fixed in 1.1.1 together with a handoff that dropped a fact
+  ([what went wrong](docs/benchmarks/quiz-diagnosis/README.md)). A failed mark is now rechecked once by
+  `quiz_review_model`.
 - Set the cap well above what a fresh session already holds.
 
 ## What the data says

@@ -23,6 +23,8 @@ Plan and method: [harness/long/README.md](harness/long/README.md). Data: [long_r
 - **The refresh fired in one of the two LeanMesh runs.** In run 1 the new session got 1 of 4 quiz questions wrong, so
   LeanMesh kept the old session. The next try is allowed after 30 minutes and the whole job took 8, so that run behaved
   like the default arm plus a 64-second pause.
+  Later reruns showed the cause was a grading error, not a bad handoff: [quiz-diagnosis](quiz-diagnosis/README.md)
+  (fixed in 1.1.1; the numbers on this page are from 1.1.0 and were not rerun).
 - **The run that refreshed (twice) cost $2.35**, against $2.62 and $3.14 for the two default runs: 10% and 25% less.
   It read 38% fewer cached tokens than the default mean, wrote 7% more new tokens, and took 58% longer on the clock
   (each refresh paused the work for about 95 seconds). Its second refresh came 4 prompts before the end, too late to

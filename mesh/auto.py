@@ -229,10 +229,8 @@ def quiz(proj, cfg, new_sid, new_pane, card_file, handoff):
     ask = "Answer from what you have read, without doing any work; numbered answers, 1-3 lines each.\n" + "\n".join(
         "%d. %s" % (i + 1, x.get("q", "")) for i, x in enumerate(qs[:5]))
     answers = turn(proj, new_sid, new_pane, ask, cfg, "the quiz")
-    g = refresh.parse_json(cheatcard.small_call(cfg, proj, "refresh-grade", refresh.GRADE_PROMPT.format(
-        qs=json.dumps(qs[:5], indent=1), answers=answers[:20000])))
-    results = (g or {}).get("results") if isinstance(g, dict) else None
-    if not isinstance(results, list) or not results:
+    results = refresh.grade_quiz(cfg, proj, qs[:5], answers, card, hand)
+    if not results:
         raise Stop("could not grade the quiz")
     wrong = [r for r in results if not r.get("correct")]
     detail = os.path.join(os.path.dirname(handoff), "quiz.json")

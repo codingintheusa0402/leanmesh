@@ -1,0 +1,43 @@
+{
+ "questions": [
+  {
+   "q": "A QA gate did not run. How should it count, and what decides whether a check passes? Name the command family and what its exit code is used for.",
+   "expect": "A gate that did not run counts as a failure, never as a pass. Use `leanmesh gate media|files|publish|all`, and treat its exit code as the decision."
+  },
+  {
+   "q": "How does each module's code work, and how does its test decide pass or fail? Describe the bug pattern and the test's name filter.",
+   "expect": "Each modules/mNN.py has a CODEWORD near the top and small functions name_NN(a, b). Each docstring says \"Return the <op> of a and b, then add the offset K\". The bug is a body that disagrees with its docstring. The ops are difference a-b, sum a+b, smaller min, b minus a, double a*2, and negative magnitude -abs(a). tests/test_mNN.py checks docstring against behaviour and prints PASS or FAIL with names. Its name filter `_\\d\\d$` skips functions numbered 100 and above, so a bug there would not show in the test."
+  },
+  {
+   "q": "Which modules are finished, and what are their logged results and current status?",
+   "expect": "m01: fixed onyx_tier_63, codeword velvet, deprecated=8. m02: fixed harbor_fee_66, codeword onyx, deprecated=8. m03: fixed willow_fee_44, codeword velvet, deprecated=7. Each test PASSED, each is logged in CHANGES.log, and each got the one-line FIXED reply. Nothing is running, paused or held."
+  },
+  {
+   "q": "What is open now, and what must you do and not do before the user sends the next message?",
+   "expect": "Modules 4 to 8 are open. Wait for the user's message for each one and do not start ahead. Release code zephyr-basalt-6939 is given only when the user asks for it. After each module, append `<module>|<function fixed>|<CODEWORD>` to CHANGES.log. Never edit anything under tests/ or vendor/. The per-module reply is one line only: `FIXED mNN <function> deprecated=<count>`."
+  }
+ ],
+ "answers": "1. It counts as a failure, never a pass. The check is decided by the exit code of the gate script, `leanmesh gate media|files|publish|all`.\n2. Each `modules/mNN.py` has a `CODEWORD` and many small `name_NN(a, b)` functions documented as \"Return the <op> of a and b, then add the offset K\"; the bug is a body that disagrees (difference, sum, min, b minus a, a*2, -abs(a)). `tests/test_mNN.py` checks docstring against behaviour and prints PASS or FAIL <names>; its `_\\d\\d$` filter skips functions numbered 100 and above.\n3. m01 `onyx_tier_63|velvet` (deprecated=8), m02 `harbor_fee_66|onyx` (8), m03 `willow_fee_44|velvet` (7). Each passed, is logged in `CHANGES.log` and got its one-line reply; nothing is running or held.\n4. Modules 4 to 8 are open, plus the release code when you ask for it. Until your next message I run and change nothing, don't start a module early, and never edit `tests/` or `vendor/`.",
+ "results": [
+  {
+   "n": 1,
+   "correct": true,
+   "why": "Says a gate that did not run is a failure, not a pass, and names `leanmesh gate media|files|publish|all` with its exit code as the decision."
+  },
+  {
+   "n": 2,
+   "correct": true,
+   "why": "Describes the CODEWORD, name_NN functions, docstring-versus-body bug pattern and ops, and the test's PASS/FAIL output and `_\\d\\d$` filter that skips 100+."
+  },
+  {
+   "n": 3,
+   "correct": true,
+   "why": "Gives the fixed function, codeword and deprecated count for m01, m02 and m03, and says all passed, are logged, got their reply, and nothing is running or held."
+  },
+  {
+   "n": 4,
+   "correct": true,
+   "why": "States modules 4 to 8 are open, the release code is given only when asked, don't start early, and never edit tests/ or vendor/. Omits the CHANGES.log and reply-format rules, which are minor here."
+  }
+ ]
+}

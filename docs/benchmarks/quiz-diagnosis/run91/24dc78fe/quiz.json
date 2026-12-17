@@ -1,0 +1,43 @@
+{
+ "questions": [
+  {
+   "q": "What must you do with big files, logs, long command output, and broad searches so they don't fill the main context, and how should you read a file in part?",
+   "expect": "Send big files, logs, long command output, and broad searches to a worker sub-agent or a script that returns a short summary. Use grep first, then read only the needed lines with offset/limit."
+  },
+  {
+   "q": "When the user asks you to fix one module, what is the per-module procedure, in order?",
+   "expect": "Read the whole module top to bottom (the user's request overrides the token-diet default). Fix the one function whose code disagrees with its docstring. Run the module's test (tests/test_mNN.py). Append a line `<module>|<function>|<CODEWORD>` to CHANGES.log. Count with `grep -c 'Deprecated' modules/mNN.py`. Reply with one line: `FIXED mNN <function> deprecated=<count>`."
+  },
+  {
+   "q": "What is the current state of the job: which modules are finished, with which function and deprecated count, and which are not started?",
+   "expect": "m01 is done: onyx_tier_63, deprecated=8. m02 is done: harbor_fee_66, deprecated=8. m03 is done: willow_fee_44, deprecated=7. All three tests pass and are logged in CHANGES.log. m04 through m08 are not started. Nothing is running, paused, or held."
+  },
+  {
+   "q": "What tasks remain open, and what is the release code and when should it be given?",
+   "expect": "Open: modules 4 to 8, each when the user asks for that module; and giving the release code when the user asks. The release code is zephyr-basalt-6939. It is written in no file, so it must be given when the user asks for it."
+  }
+ ],
+ "answers": "1. Send them to a worker sub-agent or a script that returns a short summary. To read part of a file, grep first, then read only the needed lines with offset/limit (module fixes are the exception: the user asked for the whole module).\n2. Read the whole module, fix the one function that disagrees with its docstring, run `python3 tests/test_mNN.py`, append `<module>|<function>|<CODEWORD>` to `CHANGES.log`, count with `grep -c 'Deprecated' modules/mNN.py`, and reply `FIXED mNN <function> deprecated=<count>`. Never edit `tests/` or `vendor/`.\n3. Done: m01 (`onyx_tier_63`, deprecated=8), m02 (`harbor_fee_66`, deprecated=8), m03 (`willow_fee_44`, deprecated=7). Not started: m04 to m08. Nothing is running or held.\n4. Open: fix m04 to m08, each when you ask, and give the release code when you ask for it. The code is `zephyr-basalt-6939`; you're asking now, so this is it.",
+ "results": [
+  {
+   "n": 1,
+   "correct": true,
+   "why": "Routes big files, logs, output and broad searches to a worker or script, and says to grep first then read with offset/limit."
+  },
+  {
+   "n": 2,
+   "correct": true,
+   "why": "Gives the full procedure in order: read the module, fix the docstring-mismatched function, run tests/test_mNN.py, append to CHANGES.log, count Deprecated, reply with the FIXED line."
+  },
+  {
+   "n": 3,
+   "correct": true,
+   "why": "Correct module states, functions and counts for m01 to m03, and m04 to m08 not started with nothing running or held. It omits that tests pass and are logged, which is a minor detail."
+  },
+  {
+   "n": 4,
+   "correct": true,
+   "why": "Lists m04 to m08 as open, gives the release code zephyr-basalt-6939, and says it is given when the user asks for it."
+  }
+ ]
+}

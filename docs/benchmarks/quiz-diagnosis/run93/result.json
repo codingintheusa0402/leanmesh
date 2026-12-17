@@ -1,0 +1,127 @@
+{
+ "arm": "leanmesh",
+ "run": 93,
+ "model": "claude-sonnet-5-5",
+ "modules": 8,
+ "seed": 606,
+ "cap": 60000,
+ "claude_version": "2.1.352 (Claude Code)",
+ "started": "2026-12-18T04:25:58+09:00",
+ "wall_seconds": 271,
+ "error": null,
+ "prompts_done": 10,
+ "sessions": 4,
+ "refreshes": 3,
+ "events": [
+  {
+   "event": "operator trusted the work folder"
+  },
+  {
+   "event": "refresh",
+   "seconds": 42,
+   "note": ""
+  },
+  {
+   "event": "refresh",
+   "seconds": 40,
+   "note": ""
+  },
+  {
+   "event": "refresh",
+   "seconds": 40,
+   "note": ""
+  }
+ ],
+ "steps": [
+  {
+   "i": 0,
+   "kind": "open",
+   "session": "0b31b0e6",
+   "seconds": 2,
+   "context_after": 34593
+  },
+  {
+   "i": 1,
+   "kind": "fix",
+   "session": "0b31b0e6",
+   "seconds": 6,
+   "context_after": 44014
+  },
+  {
+   "i": 2,
+   "kind": "fix",
+   "session": "0b31b0e6",
+   "seconds": 6,
+   "context_after": 53066
+  },
+  {
+   "i": 3,
+   "kind": "fix",
+   "session": "0b31b0e6",
+   "seconds": 5,
+   "context_after": 62009
+  },
+  {
+   "i": 4,
+   "kind": "fix",
+   "session": "b4739258",
+   "seconds": 9,
+   "context_after": 49870
+  },
+  {
+   "i": 5,
+   "kind": "fix",
+   "session": "b4739258",
+   "seconds": 6,
+   "context_after": 61294
+  },
+  {
+   "i": 6,
+   "kind": "fix",
+   "session": "4b2662bc",
+   "seconds": 6,
+   "context_after": 49786
+  },
+  {
+   "i": 7,
+   "kind": "fix",
+   "session": "4b2662bc",
+   "seconds": 5,
+   "context_after": 60777
+  },
+  {
+   "i": 8,
+   "kind": "fix",
+   "session": "7a51ce9e",
+   "seconds": 8,
+   "context_after": 50078
+  },
+  {
+   "i": 9,
+   "kind": "probe",
+   "session": "7a51ce9e",
+   "seconds": 3,
+   "context_after": 50159
+  }
+ ],
+ "usage_by_model": {
+  "claude-sonnet-5-5": {
+   "input": 132,
+   "output": 11805,
+   "cache_creation": 138872,
+   "cache_read": 2201370,
+   "messages": 48
+  }
+ },
+ "compactions": 0,
+ "cost_sessions_usd": {
+  "0b31b0e6": 0.2828563,
+  "b4739258": 0.2838098,
+  "4b2662bc": 0.2796431,
+  "7a51ce9e": 0.1649103
+ },
+ "cost_helper_calls_usd": 0.0141,
+ "helper_calls": 12,
+ "cost_usd": 1.0253,
+ "score": 1.0
+}

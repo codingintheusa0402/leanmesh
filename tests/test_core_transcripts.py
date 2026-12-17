@@ -125,6 +125,6 @@ class ConfigTest(CoreCase):
     def test_version_and_missing_gate_message(self):
         lmbin = os.path.join(ROOT, "bin", "leanmesh")
         v = subprocess.run([sys.executable, lmbin, "--version"], capture_output=True, text=True)
-        self.assertEqual(v.stdout.strip(), "1.1.0")
+        self.assertEqual(v.stdout.strip(), "1.1.1")
         bad = subprocess.run([sys.executable, lmbin, "gate", "nope"], capture_output=True, text=True)
         self.assertEqual(bad.returncode, 2)

@@ -79,6 +79,7 @@ class RefreshTest(CoreCase):
             [result(json.dumps(qs))],
             [result("1. a\n2. b\n3. c\n4. d")],
             [result(json.dumps(grades))],
+            [result(json.dumps(grades))],   # the review model's recheck, asked only after a failed mark
         ]
         for i, rows in enumerate(steps):
             write_jsonl(os.path.join(seq, "%02d.jsonl" % i), rows)

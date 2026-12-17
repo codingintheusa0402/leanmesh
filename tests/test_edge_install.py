@@ -47,7 +47,7 @@ class Installer(unittest.TestCase):
         self.assertEqual(os.listdir(self.proj), [])
         self.assertIn("not on your PATH", r.stdout)
         v = subprocess.run([self.link, "--version"], capture_output=True, text=True, env=self.env)
-        self.assertEqual(v.stdout.strip(), "1.1.0")
+        self.assertEqual(v.stdout.strip(), "1.1.1")
 
     def test_install_init_and_clean_uninstall(self):
         r = self.sh("--yes")

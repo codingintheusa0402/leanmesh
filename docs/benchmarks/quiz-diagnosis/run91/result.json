@@ -1,0 +1,120 @@
+{
+ "arm": "leanmesh",
+ "run": 91,
+ "model": "claude-sonnet-5-5",
+ "modules": 8,
+ "seed": 606,
+ "cap": 60000,
+ "claude_version": "2.1.352 (Claude Code)",
+ "started": "2026-12-18T04:09:56+09:00",
+ "wall_seconds": 234,
+ "error": null,
+ "prompts_done": 10,
+ "sessions": 2,
+ "refreshes": 1,
+ "events": [
+  {
+   "event": "operator trusted the work folder"
+  },
+  {
+   "event": "refresh",
+   "seconds": 46,
+   "note": ""
+  },
+  {
+   "event": "refresh not done",
+   "seconds": 43,
+   "note": "2026-12-18T04:08:55+09:00 LeanMesh: not refreshed, keeping this session: the new session failed the quiz (2 of 4 wrong; details in /private/tmp/leanmesh-long/leanmesh-r91-1797534357/work/.leanmesh/handoffs/658a5046/quiz.json). Next try in 30 minutes at the earliest."
+  }
+ ],
+ "steps": [
+  {
+   "i": 0,
+   "kind": "open",
+   "session": "24dc78fe",
+   "seconds": 2,
+   "context_after": 34124
+  },
+  {
+   "i": 1,
+   "kind": "fix",
+   "session": "24dc78fe",
+   "seconds": 8,
+   "context_after": 46277
+  },
+  {
+   "i": 2,
+   "kind": "fix",
+   "session": "24dc78fe",
+   "seconds": 5,
+   "context_after": 57582
+  },
+  {
+   "i": 3,
+   "kind": "fix",
+   "session": "24dc78fe",
+   "seconds": 6,
+   "context_after": 68948
+  },
+  {
+   "i": 4,
+   "kind": "fix",
+   "session": "658a5046",
+   "seconds": 7,
+   "context_after": 50263
+  },
+  {
+   "i": 5,
+   "kind": "fix",
+   "session": "658a5046",
+   "seconds": 7,
+   "context_after": 61904
+  },
+  {
+   "i": 6,
+   "kind": "fix",
+   "session": "658a5046",
+   "seconds": 7,
+   "context_after": 75880
+  },
+  {
+   "i": 7,
+   "kind": "fix",
+   "session": "658a5046",
+   "seconds": 6,
+   "context_after": 87506
+  },
+  {
+   "i": 8,
+   "kind": "fix",
+   "session": "658a5046",
+   "seconds": 6,
+   "context_after": 99053
+  },
+  {
+   "i": 9,
+   "kind": "probe",
+   "session": "658a5046",
+   "seconds": 2,
+   "context_after": 99053
+  }
+ ],
+ "usage_by_model": {
+  "claude-sonnet-5-5": {
+   "input": 104,
+   "output": 10655,
+   "cache_creation": 181500,
+   "cache_read": 2092437,
+   "messages": 38
+  }
+ },
+ "compactions": 0,
+ "cost_sessions_usd": {
+  "24dc78fe": 0.4104566,
+  "658a5046": 0.6636275
+ },
+ "cost_helper_calls_usd": 0.0093,
+ "helper_calls": 8,
+ "cost_usd": 1.0834,
+ "score": 1.0
+}

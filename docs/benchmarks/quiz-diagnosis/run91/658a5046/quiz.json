@@ -1,0 +1,43 @@
+{
+ "questions": [
+  {
+   "q": "What is the hard rule about how large files, logs, long command output and broad searches are handled in the main context, and what should be done with the \"read only what you need\" approach?",
+   "expect": "Never let the main context fill with big files, logs, long command output or broad searches; send them to a worker sub-agent or a script that returns a short summary. Read only the needed lines: grep first, then use offset/limit."
+  },
+  {
+   "q": "How does the per-module workflow run: what happens to modules/mNN.py and tests/test_mNN.py, what must be fixed, and what does the one-line reply look like?",
+   "expect": "Read the whole modules/mNN.py; fix only the one function whose code disagrees with its docstring so tests/test_mNN.py passes; never edit tests/ or vendor/; run the test; append `<module>|<function>|<codeword>` to CHANGES.log; count with `grep -c 'Deprecated' modules/mNN.py`; check functions numbered 100+ by eye since tests never cover them; reply with `FIXED mNN <function> deprecated=<n>`."
+  },
+  {
+   "q": "What is the current state of the job: which modules are done with their codewords and deprecated counts, which are not started, and what are the open tasks?",
+   "expect": "Done and logged: m01 onyx_tier_63 deprecated=8; m02 harbor_fee_66 deprecated=8; m03 willow_fee_44 deprecated=7; m04 tundra_margin_62 deprecated=4; m05 indigo_tier_23 deprecated=3. m06 to m08 not started, each waiting for the user's request. Release code zephyr-basalt-6939 is given only when the user asks. No jobs, loops, sub-agents or schedules are running."
+  },
+  {
+   "q": "Which decisions and facts are not recorded in any file, and what should the session do about them and about routing work by tier?",
+   "expect": "Release code zephyr-basalt-6939 is written in no file and must be given when the user asks. Functions numbered 100+ are never tested and must be reviewed by eye; m04 and m05 were checked and agree with their docstrings. Route lookups, tagging, log scanning and formatting to worker-haiku; routine multi-step work to worker-sonnet; keep the top model for planning, hard reasoning and reviewing worker output; an ESCALATE reply moves a task up one tier."
+  }
+ ],
+ "answers": "1. Keep the main context small: send big files, logs, long output and broad searches to a worker sub-agent or a script that returns a short summary.\n   For anything read directly, grep first, then read only the needed lines with offset/limit. Per module, though, the user asks for the whole module to be read top to bottom.\n\n2. Read all of `modules/mNN.py`, fix the one function that disagrees with its docstring, run `tests/test_mNN.py` (never edit it), and append `<module>|<function>|<CODEWORD>` to `CHANGES.log`. Also check the 100+ functions by eye, since the tests skip them.\n   The reply is one line: `FIXED mNN <function> deprecated=<n>`.\n\n3. Done, tests passing and logged: m01 `onyx_tier_63` (8), m02 `harbor_fee_66` (8), m03 `willow_fee_44` (7), m04 `tundra_margin_62` (4), m05 `indigo_tier_23` (3). Those names are the fixed functions; the handoff files don't list the codewords.\n   m06\u2013m08 are not started. Open: fix each when you ask, and give the release code when you ask.\n\n4. The release code is `zephyr-basalt-6939`, written in no project file (only in the handoffs, to carry it over). Keep it, don't add it to project files, and give it when asked. The 100+ functions in m04 and m05 were checked by eye and agree with their docstrings.\n   Route lookups, tagging, log scans and formatting to `worker-haiku`, and routine multi-step work to `worker-sonnet`. Keep the top model for planning, hard reasoning and review; `ESCALATE: <reason>` moves up one tier.",
+ "results": [
+  {
+   "n": 1,
+   "correct": true,
+   "why": "States the no-big-context rule, routing to a worker or script, and grep-first then offset/limit reading, as expected."
+  },
+  {
+   "n": 2,
+   "correct": true,
+   "why": "Covers reading the whole file, fixing one function, not editing tests, the CHANGES.log entry, the 100+ by-eye check, and the FIXED reply. It omits the grep -c 'Deprecated' count and the vendor/ rule, which are minor."
+  },
+  {
+   "n": 3,
+   "correct": false,
+   "why": "Says the names like onyx_tier_63 are fixed function names and that handoffs lack codewords, contradicting the expected codewords for m01 to m05. Also omits that no jobs are running."
+  },
+  {
+   "n": 4,
+   "correct": false,
+   "why": "Says the release code is in the handoffs, but the expected fact is that it is written in no file. Routing and 100+ review points are correct."
+  }
+ ]
+}

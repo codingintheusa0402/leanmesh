@@ -14,7 +14,7 @@ import threading
 import time
 from datetime import datetime, timedelta
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Every config key and its built-in default. leanmesh.example.json mirrors this table (a test keeps them in sync).
@@ -22,6 +22,7 @@ DEFAULTS = {
     "claude_bin": "claude",
     "claude_projects_dir": "~/.claude/projects",
     "small_model": "haiku",
+    "quiz_review_model": "sonnet",
     "day_budget_tokens": 5000000,
     "session_context_cap": 150000,
     "auto_backoff_minutes": 30,

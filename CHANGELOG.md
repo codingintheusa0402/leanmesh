@@ -3,6 +3,15 @@
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.1 (2026-12-18)
+
+- Fixed: the refresh quiz could fail a session whose answers were right. The grader now reads the cheat card and the
+  handoff, the question prompt asks only for facts written there, and a failed mark is checked once by
+  `quiz_review_model` (new config key, default `sonnet`; `""` turns the check off).
+- Fixed: a handoff could point to an earlier handoff for a fact instead of carrying it, and the fact was lost two
+  refreshes later. The handoff prompt now asks for a file that stands alone.
+- Both were found in three short reruns: `docs/benchmarks/quiz-diagnosis/`.
+
 ## 1.1.0 (2026-12-17)
 
 - Long-session benchmark with its plan published before the first run: `docs/benchmarks/LONG.md`.
