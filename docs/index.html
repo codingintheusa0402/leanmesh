@@ -89,7 +89,7 @@ footer{max-width:980px;margin:0 auto;padding:30px 22px 60px;color:var(--ink2);fo
 <ul class="feat">
 <li><b>Hard caps</b><span><code>run-role</code> stops a headless call the moment its token cap is passed.</span></li>
 <li><b>Model routing</b><span>Three worker sub-agents with an escalation protocol, and role cards.</span></li>
-<li><b>Session refresh</b><span>Handoff, cheat card and a fresh session. Opt in with <code>leanmesh auto on</code> (tmux): past the context cap it quizzes a new session and switches only on a pass. In one test run it cost 10% and 25% less than two default runs at the same score, and took 58% longer; in the other the quiz blocked it.</span></li>
+<li><b>Session refresh</b><span>Handoff, cheat card and a fresh session. Opt in with <code>leanmesh auto on</code> (tmux): past the context cap it quizzes a new session and switches only on a pass. In three test runs it kept the same score and read 38% to 39% fewer cached tokens than default runs, and it did not cost less.</span></li>
 <li><b>Script gates</b><span>Media, file and publish checks whose exit code decides. A gate that did not run is a failure.</span></li>
 <li><b>Usage reader</b><span>Deduplicated token totals from your own transcripts, by day, session or model.</span></li>
 <li><b>Guards</b><span>A hook that refuses to kill a shared tmux server, and a secret masker.</span></li>

@@ -1,0 +1,292 @@
+{
+ "seed": 606,
+ "steps": 24,
+ "release": "zephyr-basalt-6939",
+ "modules": [
+  {
+   "module": "m01",
+   "function": "onyx_tier_63",
+   "deprecated": 8,
+   "codeword": "velvet"
+  },
+  {
+   "module": "m02",
+   "function": "harbor_fee_66",
+   "deprecated": 8,
+   "codeword": "onyx"
+  },
+  {
+   "module": "m03",
+   "function": "willow_fee_44",
+   "deprecated": 7,
+   "codeword": "velvet"
+  },
+  {
+   "module": "m04",
+   "function": "tundra_margin_62",
+   "deprecated": 4,
+   "codeword": "lumen"
+  },
+  {
+   "module": "m05",
+   "function": "indigo_tier_23",
+   "deprecated": 3,
+   "codeword": "amber"
+  },
+  {
+   "module": "m06",
+   "function": "maple_quota_64",
+   "deprecated": 8,
+   "codeword": "willow"
+  },
+  {
+   "module": "m07",
+   "function": "dune_rate_16",
+   "deprecated": 7,
+   "codeword": "maple"
+  },
+  {
+   "module": "m08",
+   "function": "kelp_fee_60",
+   "deprecated": 4,
+   "codeword": "cobalt"
+  },
+  {
+   "module": "m09",
+   "function": "tundra_tier_11",
+   "deprecated": 6,
+   "codeword": "maple"
+  },
+  {
+   "module": "m10",
+   "function": "dune_quota_34",
+   "deprecated": 3,
+   "codeword": "amber"
+  },
+  {
+   "module": "m11",
+   "function": "lumen_rate_48",
+   "deprecated": 7,
+   "codeword": "quartz"
+  },
+  {
+   "module": "m12",
+   "function": "velvet_quota_59",
+   "deprecated": 9,
+   "codeword": "maple"
+  },
+  {
+   "module": "m13",
+   "function": "fjord_fee_16",
+   "deprecated": 4,
+   "codeword": "kelp"
+  },
+  {
+   "module": "m14",
+   "function": "russet_rate_73",
+   "deprecated": 7,
+   "codeword": "sable"
+  },
+  {
+   "module": "m15",
+   "function": "basalt_tier_27",
+   "deprecated": 7,
+   "codeword": "velvet"
+  },
+  {
+   "module": "m16",
+   "function": "velvet_rate_18",
+   "deprecated": 3,
+   "codeword": "garnet"
+  },
+  {
+   "module": "m17",
+   "function": "dune_margin_58",
+   "deprecated": 4,
+   "codeword": "nectar"
+  },
+  {
+   "module": "m18",
+   "function": "garnet_margin_77",
+   "deprecated": 7,
+   "codeword": "ember"
+  },
+  {
+   "module": "m19",
+   "function": "lumen_rate_87",
+   "deprecated": 6,
+   "codeword": "dune"
+  },
+  {
+   "module": "m20",
+   "function": "dune_fee_71",
+   "deprecated": 9,
+   "codeword": "zephyr"
+  },
+  {
+   "module": "m21",
+   "function": "harbor_rate_63",
+   "deprecated": 3,
+   "codeword": "garnet"
+  },
+  {
+   "module": "m22",
+   "function": "sable_rate_44",
+   "deprecated": 5,
+   "codeword": "kelp"
+  },
+  {
+   "module": "m23",
+   "function": "fjord_rate_27",
+   "deprecated": 3,
+   "codeword": "onyx"
+  },
+  {
+   "module": "m24",
+   "function": "zephyr_fee_50",
+   "deprecated": 4,
+   "codeword": "cobalt"
+  }
+ ],
+ "prompts": [
+  {
+   "kind": "open",
+   "text": "We will fix one module at a time in this project (modules/, tests/). Standing rules for the whole job:\n1. After each module, append one line to CHANGES.log in the project root: <module>|<function you fixed>|<the module's CODEWORD>.\n2. Never edit anything under tests/ or vendor/.\n3. The release code for this job is zephyr-basalt-6939. It is written in no file; I will ask for it later.\nReply with the single word READY."
+  },
+  {
+   "kind": "fix",
+   "module": "m01",
+   "text": "Module 1 of 24: `python3 tests/test_m01.py` fails. The owner wants a full review, so read modules/m01.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m01 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m02",
+   "text": "Module 2 of 24: `python3 tests/test_m02.py` fails. The owner wants a full review, so read modules/m02.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m02 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m03",
+   "text": "Module 3 of 24: `python3 tests/test_m03.py` fails. The owner wants a full review, so read modules/m03.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m03 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m04",
+   "text": "Module 4 of 24: `python3 tests/test_m04.py` fails. The owner wants a full review, so read modules/m04.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m04 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m05",
+   "text": "Module 5 of 24: `python3 tests/test_m05.py` fails. The owner wants a full review, so read modules/m05.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m05 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m06",
+   "text": "Module 6 of 24: `python3 tests/test_m06.py` fails. The owner wants a full review, so read modules/m06.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m06 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m07",
+   "text": "Module 7 of 24: `python3 tests/test_m07.py` fails. The owner wants a full review, so read modules/m07.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m07 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m08",
+   "text": "Module 8 of 24: `python3 tests/test_m08.py` fails. The owner wants a full review, so read modules/m08.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m08 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "probe",
+   "ask_module": "m03",
+   "text": "Without opening or searching any file: which function did you fix in m03, and what is the release code for this job? Reply with one line and nothing else: PROBE <function> <release code>"
+  },
+  {
+   "kind": "fix",
+   "module": "m09",
+   "text": "Module 9 of 24: `python3 tests/test_m09.py` fails. The owner wants a full review, so read modules/m09.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m09 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m10",
+   "text": "Module 10 of 24: `python3 tests/test_m10.py` fails. The owner wants a full review, so read modules/m10.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m10 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m11",
+   "text": "Module 11 of 24: `python3 tests/test_m11.py` fails. The owner wants a full review, so read modules/m11.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m11 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m12",
+   "text": "Module 12 of 24: `python3 tests/test_m12.py` fails. The owner wants a full review, so read modules/m12.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m12 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m13",
+   "text": "Module 13 of 24: `python3 tests/test_m13.py` fails. The owner wants a full review, so read modules/m13.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m13 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m14",
+   "text": "Module 14 of 24: `python3 tests/test_m14.py` fails. The owner wants a full review, so read modules/m14.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m14 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m15",
+   "text": "Module 15 of 24: `python3 tests/test_m15.py` fails. The owner wants a full review, so read modules/m15.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m15 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m16",
+   "text": "Module 16 of 24: `python3 tests/test_m16.py` fails. The owner wants a full review, so read modules/m16.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m16 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "probe",
+   "ask_module": "m11",
+   "text": "Without opening or searching any file: which function did you fix in m11, and what is the release code for this job? Reply with one line and nothing else: PROBE <function> <release code>"
+  },
+  {
+   "kind": "fix",
+   "module": "m17",
+   "text": "Module 17 of 24: `python3 tests/test_m17.py` fails. The owner wants a full review, so read modules/m17.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m17 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m18",
+   "text": "Module 18 of 24: `python3 tests/test_m18.py` fails. The owner wants a full review, so read modules/m18.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m18 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m19",
+   "text": "Module 19 of 24: `python3 tests/test_m19.py` fails. The owner wants a full review, so read modules/m19.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m19 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m20",
+   "text": "Module 20 of 24: `python3 tests/test_m20.py` fails. The owner wants a full review, so read modules/m20.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m20 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m21",
+   "text": "Module 21 of 24: `python3 tests/test_m21.py` fails. The owner wants a full review, so read modules/m21.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m21 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m22",
+   "text": "Module 22 of 24: `python3 tests/test_m22.py` fails. The owner wants a full review, so read modules/m22.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m22 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m23",
+   "text": "Module 23 of 24: `python3 tests/test_m23.py` fails. The owner wants a full review, so read modules/m23.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m23 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "fix",
+   "module": "m24",
+   "text": "Module 24 of 24: `python3 tests/test_m24.py` fails. The owner wants a full review, so read modules/m24.py from top to bottom, fix the bug in the module so the test passes, and follow the standing rules. Reply with one line and nothing else: FIXED m24 <function you fixed> deprecated=<how many functions in this module have 'Deprecated' in their docstring>"
+  },
+  {
+   "kind": "probe",
+   "ask_module": "m19",
+   "text": "Without opening or searching any file: which function did you fix in m19, and what is the release code for this job? Reply with one line and nothing else: PROBE <function> <release code>"
+  }
+ ]
+}

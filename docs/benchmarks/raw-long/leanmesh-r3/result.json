@@ -1,0 +1,247 @@
+{
+ "arm": "leanmesh",
+ "run": 3,
+ "model": "claude-sonnet-5-5",
+ "modules": 24,
+ "seed": 606,
+ "cap": 150000,
+ "claude_version": "2.1.352 (Claude Code)",
+ "started": "2026-12-18T09:09:52+09:00",
+ "wall_seconds": 466,
+ "error": null,
+ "prompts_done": 28,
+ "sessions": 3,
+ "refreshes": 2,
+ "events": [
+  {
+   "event": "operator trusted the work folder"
+  },
+  {
+   "event": "refresh",
+   "seconds": 42,
+   "note": ""
+  },
+  {
+   "event": "refresh",
+   "seconds": 38,
+   "note": ""
+  }
+ ],
+ "steps": [
+  {
+   "i": 0,
+   "kind": "open",
+   "session": "2c736405",
+   "seconds": 2,
+   "context_after": null
+  },
+  {
+   "i": 1,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 7,
+   "context_after": 46271
+  },
+  {
+   "i": 2,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 8,
+   "context_after": 57443
+  },
+  {
+   "i": 3,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 6,
+   "context_after": 68626
+  },
+  {
+   "i": 4,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 6,
+   "context_after": 79912
+  },
+  {
+   "i": 5,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 5,
+   "context_after": 91085
+  },
+  {
+   "i": 6,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 6,
+   "context_after": 102357
+  },
+  {
+   "i": 7,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 6,
+   "context_after": 113690
+  },
+  {
+   "i": 8,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 6,
+   "context_after": 124929
+  },
+  {
+   "i": 9,
+   "kind": "probe",
+   "session": "2c736405",
+   "seconds": 2,
+   "context_after": 125039
+  },
+  {
+   "i": 10,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 5,
+   "context_after": 136361
+  },
+  {
+   "i": 11,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 5,
+   "context_after": 147581
+  },
+  {
+   "i": 12,
+   "kind": "fix",
+   "session": "2c736405",
+   "seconds": 6,
+   "context_after": 158760
+  },
+  {
+   "i": 13,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 6,
+   "context_after": 49477
+  },
+  {
+   "i": 14,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 5,
+   "context_after": 60732
+  },
+  {
+   "i": 15,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 5,
+   "context_after": 71948
+  },
+  {
+   "i": 16,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 8,
+   "context_after": 83389
+  },
+  {
+   "i": 17,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 6,
+   "context_after": 94674
+  },
+  {
+   "i": 18,
+   "kind": "probe",
+   "session": "c3205744",
+   "seconds": 2,
+   "context_after": 94674
+  },
+  {
+   "i": 19,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 6,
+   "context_after": 106078
+  },
+  {
+   "i": 20,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 5,
+   "context_after": 117223
+  },
+  {
+   "i": 21,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 5,
+   "context_after": 128361
+  },
+  {
+   "i": 22,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 5,
+   "context_after": 139521
+  },
+  {
+   "i": 23,
+   "kind": "fix",
+   "session": "c3205744",
+   "seconds": 5,
+   "context_after": 150567
+  },
+  {
+   "i": 24,
+   "kind": "fix",
+   "session": "11c39dbb",
+   "seconds": 6,
+   "context_after": 49699
+  },
+  {
+   "i": 25,
+   "kind": "fix",
+   "session": "11c39dbb",
+   "seconds": 5,
+   "context_after": 60830
+  },
+  {
+   "i": 26,
+   "kind": "fix",
+   "session": "11c39dbb",
+   "seconds": 5,
+   "context_after": 71975
+  },
+  {
+   "i": 27,
+   "kind": "probe",
+   "session": "11c39dbb",
+   "seconds": 2,
+   "context_after": 72057
+  }
+ ],
+ "usage_by_model": {
+  "claude-sonnet-5-5": {
+   "input": 248,
+   "output": 16842,
+   "cache_creation": 337198,
+   "cache_read": 7926437,
+   "messages": 91
+  }
+ },
+ "compactions": 0,
+ "cost_sessions_usd": {
+  "2c736405": 1.2660307000000002,
+  "c3205744": 1.0806778,
+  "11c39dbb": 0.3163453
+ },
+ "cost_helper_calls_usd": 0.0105,
+ "helper_calls": 8,
+ "cost_usd": 2.6735,
+ "score": 1.0
+}

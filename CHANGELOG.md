@@ -11,6 +11,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Fixed: a handoff could point to an earlier handoff for a fact instead of carrying it, and the fact was lost two
   refreshes later. The handoff prompt now asks for a file that stands alone.
 - Both were found in three short reruns: `docs/benchmarks/quiz-diagnosis/`.
+- Two more long-session runs on 1.1.1 (`docs/benchmarks/LONG.md`): both refreshed twice and kept the score; cost was
+  not lower than default. README and site now say so.
 
 ## 1.1.0 (2026-12-17)
 

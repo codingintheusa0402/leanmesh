@@ -33,7 +33,9 @@ for r in rows:
     out.append("| %s | %d | %.2f | $%.2f | %s | %s | %d | %d | %s | %d s |" % (
         r["arm"], r["run"], r["score"], r["cost_usd"], format(r["new_tokens"], ","), format(r["cache_read_tokens"], ","),
         r["refreshes"], r["compactions"], format(r["peak_context"], ","), r["wall_seconds"]))
-out += ["", "| Mean of 2 runs | default | leanmesh | difference |", "|---|---:|---:|---:|"]
+count = lambda arm: len([r for r in rows if r["arm"] == arm])
+out += ["", "| Mean | default (%d runs) | leanmesh (%d runs) | difference |" % (count("default"), count("leanmesh")),
+        "|---|---:|---:|---:|"]
 for k, label, fmt in (("cost_usd", "Cost", "$%.2f"), ("cache_read_tokens", "Cache-read tokens", "%.0f"),
                       ("new_tokens", "New tokens", "%.0f"), ("wall_seconds", "Wall time (s)", "%.0f")):
     out.append("| %s | %s | %s | %s |" % (label, fmt % d(k), fmt % l(k), pct(l(k), d(k))))
