@@ -24,6 +24,7 @@ $2.62와 $3.14였습니다. 실행 6회 기준으로 절감은 확인되지 않�
 
 ```sh
 leanmesh auto on      # 끄기: leanmesh auto off
+leanmesh auto status  # 여기서 켜져 있는지와 적용 중인 상한
 ```
 
 `session_context_cap`을 넘긴 상태로 턴이 끝나면 기존 세션이 핸드오프를 쓰고, 새 tmux 창에서 새 세션이 시작되어
@@ -39,7 +40,12 @@ leanmesh auto on      # 끄기: leanmesh auto off
 - 앞선 실행 1회에서는 퀴즈가 리프레시를 막았습니다. 채점 오류였고, 핸드오프가 사실 하나를 빠뜨리던 문제와 함께 1.1.1에서
   고쳤습니다([원인 설명](docs/benchmarks/quiz-diagnosis/README.md)). 이제 오답 판정은 `quiz_review_model`이 한 번 더
   확인하며, 핸드오프 옆의 `quiz.json`에서 질문, 답, 채점을 볼 수 있습니다.
-- 상한은 새 세션이 이미 차지하는 크기보다 충분히 높게 설정하십시오.
+- 상한은 새 세션이 이미 차지하는 크기보다 충분히 높게 설정하십시오. 새 세션이 첫 턴 직후 이미 상한을 넘으면 다시
+  리프레시하지 않고, 상한을 올리라고 알려 줍니다.
+- tmux 밖에서는 아무것도 하지 않으며, 턴이 상한을 넘긴 채 처음 끝날 때 세션마다 한 번 그 사실을 알려 줍니다. `auto on`을 실행할 때 이미 열려 있던
+  세션은 다시 시작해야 훅이 적용됩니다.
+- 설정 키: `auto_backoff_minutes`(30), `auto_max_failures`(3), `auto_step_timeout`(핸드오프, 로딩, 퀴즈 각 단계에
+  600초), `auto_claude_args`(새 `claude`에 넘길 추가 인자). 새 세션은 기존 세션의 모델과 권한 모드를 그대로 씁니다.
 
 ## 데이터가 말하는 것
 
@@ -88,7 +94,7 @@ claude plugin install leanmesh@leanmesh
 
 선택 사항: `--with-tmux-guard`, `--with-statusline`. `leanmesh uninstall`은 매니페스트에 기록된 내용을 정확히 되돌립니다.
 
-요구 사항: Python 3.9+(표준 라이브러리만 사용)와 `claude` CLI. 설치 스크립트는 `git`도 필요합니다. 선택 사항: `tmux`(릴레이, 대화형 리프레시),
+요구 사항: Python 3.9+(표준 라이브러리만 사용)와 `claude` CLI. 설치 스크립트는 `git`도 필요합니다. 선택 사항: `tmux`(릴레이, 대화형 리프레시, `auto`),
 `ffmpeg`와 `ffprobe`(미디어 게이트).
 
 ## 벤치마크
@@ -172,6 +178,8 @@ cd docs/benchmarks/harness && python3 run.py --tasks t1,t2,t3,t4,t5 --arms defau
 - `leanmesh cheatcard --handoff <HANDOFF.md>`는 규칙 파일과 핸드오프로 `CHEATCARD.md`를 만듭니다.
 - `leanmesh refresh --latest --cap <N>`은 긴 세션을 새 세션으로 교체합니다. 이전 세션에 핸드오프를 요청하고,
   치트 카드와 부트스트랩 프롬프트를 만들고, (헤드리스 모드에서만) 전환 전에 새 세션에 확인 질문을 던집니다.
+- `leanmesh auto on | off | status`는 턴이 상한을 넘긴 채 끝나면 tmux 안에서 이 교체를 스스로 수행합니다
+  ([자동 리프레시](#자동-리프레시)).
 
 **게이트**
 - `leanmesh gate media <file>`: `ffprobe`/`ffmpeg`로 무음, 검은 프레임, 라우드니스, 피크, 길이를 검사합니다.
@@ -184,7 +192,9 @@ cd docs/benchmarks/harness && python3 run.py --tasks t1,t2,t3,t4,t5 --arms defau
   `killall tmux`를 거부하는 `PreToolUse` 훅.
 - `leanmesh secretmask`: stdin에서 stdout으로 가는 토큰 형태의 문자열을 가립니다.
 
-모든 설정 키는 [leanmesh.example.json](leanmesh.example.json)에 한 줄 주석과 함께 나와 있습니다.
+모든 설정 키는 [leanmesh.example.json](leanmesh.example.json)에 한 줄 주석과 함께 나와 있습니다. 뒤에 오는 것이
+우선합니다: 내장 기본값, `~/.config/leanmesh/config.json`, 프로젝트의 `.leanmesh/config.json`, 그리고 환경 변수
+`LEANMESH_<KEY>`(예: `LEANMESH_SESSION_CONTEXT_CAP=200000`).
 
 ## 동작 방식
 
@@ -251,7 +261,7 @@ flowchart LR
 
 - 측정하지 않음: 다른 토큰 절약 도구(context-mode, ruflo)는 이 하네스로 실행하지 않았습니다.
 - 측정하지 않음: 입력이 매우 큰 작업.
-- 긴 세션 결과는 합성 작업 하나에서 조건당 2회 실행한 것이며, 기본 Claude Code는 한 번도 압축(compact)하지 않았습니다(컨텍스트 창 1,000,000 토큰). 측정하지 않음: auto-compact와의 비교, 더 긴 작업, 다른 모델.
+- 긴 세션 결과는 합성 작업 하나에서 6회 실행한 것이며(기본 2회, LeanMesh 4회, 그중 3회가 리프레시), 기본 Claude Code는 한 번도 압축(compact)하지 않았습니다(컨텍스트 창 1,000,000 토큰). 측정하지 않음: auto-compact와의 비교, 더 긴 작업, 다른 모델.
 - 측정하지 않음: 셀당 2회를 넘는 실행. 따라서 작은 차이는 재현되지 않을 수 있습니다.
 - 실제 사용 기록과 리프레시 데이터는 사용자 1명의 환경에서 나왔습니다. 관찰 데이터입니다.
 - 치트 카드를 사용한 실제 리프레시는 2건뿐입니다. 결론을 내리기에는 너무 적습니다.
@@ -259,7 +269,7 @@ flowchart LR
   토큰 워치독, 하드 상한 롤 러너, 치트 카드는 만든 지 며칠밖에 되지 않았습니다. 이번 릴리스를 위해 모두 독립 실행형
   코드로 다시 작성했습니다. 단위 테스트는 있지만 사용자는 적습니다.
 - 플러그인은 Claude Code에서 동작합니다. claude.ai의 플러그인 디렉터리는 `bin/` 폴더가 있는 플러그인을 받지 않으며(검증기가 그렇게 알려 줍니다), LeanMesh에는 `bin/`이 있습니다.
-- 리프레시의 검증 단계는 헤드리스 모드에서만 실행됩니다.
+- `leanmesh refresh`의 검증 단계는 헤드리스 모드에서만 실행됩니다. `leanmesh auto`는 새 세션을 tmux 창에서 퀴즈로 확인하며 tmux가 필요합니다.
 - macOS와 Linux. Claude Code 전용.
 
 ## 기여, 보안, 라이선스

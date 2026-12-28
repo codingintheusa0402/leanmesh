@@ -24,6 +24,7 @@ Opt in per project, inside tmux:
 
 ```sh
 leanmesh auto on      # off again: leanmesh auto off
+leanmesh auto status  # on or off here, and the cap in use
 ```
 
 When a turn ends over `session_context_cap`, the old session writes a handoff, a new session starts in a new tmux
@@ -39,7 +40,13 @@ window, is quizzed on the handoff there, and your view moves to it only if it pa
 - In one earlier run the quiz blocked the refresh. That was a grading error, fixed in 1.1.1 together with a handoff
   that dropped a fact ([what went wrong](docs/benchmarks/quiz-diagnosis/README.md)). A failed mark is now rechecked
   once by `quiz_review_model`, and `quiz.json` next to the handoff shows the questions, answers and grades.
-- Set the cap well above what a fresh session already holds.
+- Set the cap well above what a fresh session already holds. A new session that is already over the cap after its
+  first turn is not refreshed again; it tells you to raise the cap.
+- Outside tmux it does nothing; the first time a turn ends over the cap it says so, once per session. A session that was already open when you ran `auto on`
+  picks the hook up after a restart.
+- Config keys: `auto_backoff_minutes` (30), `auto_max_failures` (3), `auto_step_timeout` (600 seconds for each of
+  the handoff, loading and quiz steps) and `auto_claude_args` (extra arguments for the new `claude`). The new session
+  uses the old one's model and permission mode.
 
 ## What the data says
 
@@ -88,7 +95,7 @@ What `leanmesh init --project` writes (see it first with `leanmesh init --projec
 
 Optional: `--with-tmux-guard`, `--with-statusline`. `leanmesh uninstall` reverses exactly what the manifest recorded.
 
-Requirements: Python 3.9+ (standard library only) and the `claude` CLI; the installer also needs `git`. Optional: `tmux` (relay, interactive refresh),
+Requirements: Python 3.9+ (standard library only) and the `claude` CLI; the installer also needs `git`. Optional: `tmux` (relay, interactive refresh, `auto`),
 `ffmpeg` and `ffprobe` (media gate).
 
 ## Benchmark
@@ -173,6 +180,8 @@ has no schedule.
 - `leanmesh cheatcard --handoff <HANDOFF.md>` builds `CHEATCARD.md` from your rule files and a handoff.
 - `leanmesh refresh --latest --cap <N>` swaps a long session for a fresh one: it asks the old session for a handoff,
   builds a cheat card and a bootstrap prompt, and (headless only) quizzes the new session before you switch.
+- `leanmesh auto on | off | status` does that swap by itself inside tmux when a turn ends over the cap
+  ([Refresh by itself](#refresh-by-itself)).
 
 **Gates**
 - `leanmesh gate media <file>`: silence, black frames, loudness, peak and duration checks with `ffprobe`/`ffmpeg`.
@@ -185,7 +194,9 @@ has no schedule.
   `killall tmux` against the shared tmux server.
 - `leanmesh secretmask`: masks token-shaped strings from stdin to stdout.
 
-Every config key is listed with a one-line comment in [leanmesh.example.json](leanmesh.example.json).
+Every config key is listed with a one-line comment in [leanmesh.example.json](leanmesh.example.json). Later wins:
+built-in defaults, `~/.config/leanmesh/config.json`, the project's `.leanmesh/config.json`, then an environment
+variable `LEANMESH_<KEY>` (for example `LEANMESH_SESSION_CONTEXT_CAP=200000`).
 
 ## How it works
 
@@ -252,7 +263,7 @@ for running many sessions. LeanMesh is the command-line preset and does not need
 
 - Not measured: other token-saving tools (context-mode, ruflo) were not run through this harness.
 - Not measured: tasks with very large inputs.
-- The long-session result is 2 runs per arm on one synthetic job, and default Claude Code never compacted in it (its context window was 1,000,000 tokens). Not measured: refresh against auto-compact, longer jobs, other models.
+- The long-session result is 6 runs (2 default, 4 LeanMesh, of which 3 refreshed) on one synthetic job, and default Claude Code never compacted in it (its context window was 1,000,000 tokens). Not measured: refresh against auto-compact, longer jobs, other models.
 - Not measured: more than 2 runs per cell, so small differences may not repeat.
 - The real-history and refresh data come from one user's setup. They are observational.
 - Only 2 real refreshes used a cheat card. That is too few to conclude anything.
@@ -260,7 +271,7 @@ for running many sessions. LeanMesh is the command-line preset and does not need
   several weeks. The token watchdog, hard-capped role runner and cheat cards are days old. All of it was rewritten as
   standalone code for this release; it has unit tests but few users.
 - The plugin works in Claude Code; claude.ai's plugin directory refuses plugins that ship a `bin/` folder (the validator says so), and LeanMesh does.
-- Refresh's verify step runs in headless mode only.
+- `leanmesh refresh` runs its verify step in headless mode only. `leanmesh auto` quizzes the new session in its tmux window and needs tmux.
 - macOS and Linux. Claude Code only.
 
 ## Contributing, security, license

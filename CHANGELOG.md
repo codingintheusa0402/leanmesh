@@ -3,6 +3,8 @@
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
 ## 1.1.1 (2026-12-18)
 
 - Fixed: the refresh quiz could fail a session whose answers were right. The grader now reads the cheat card and the
@@ -18,14 +20,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - Long-session benchmark with its plan published before the first run: `docs/benchmarks/LONG.md`.
 - A blocked refresh now leaves `quiz.json` (questions, answers, grades) next to the handoff.
-- Helper calls log the cost the CLI reports.
+- Helper calls log the cost the CLI reports (`cost_usd` in the usage log row).
 - `leanmesh auto on | off | status`: opt-in Stop hook that refreshes a session over the context cap in a new tmux
-  window and switches only when the new session passes a quiz.
+  window and switches only when the new session passes a quiz. New config keys: `auto_backoff_minutes`,
+  `auto_max_failures`, `auto_step_timeout`, `auto_claude_args`. `leanmesh uninstall` in a project also removes the
+  hook.
 - Refresh figures now state that they were measured in the private source setup, and are context size, not cost.
-
-## [Unreleased]
-
-### Added
 - Project website (`docs/index.html`, served by GitHub Pages), social preview image and light/dark, desktop/iPhone screenshots under `docs/assets/`, and `docs/assets/render_site.py` to regenerate them.
 
 ## [1.0.0] - 2026-12-13
