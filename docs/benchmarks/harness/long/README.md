@@ -30,5 +30,9 @@ python3 run_long.py --arm leanmesh --run 1
 python3 aggregate_long.py
 ```
 
+Options of `run_long.py`: `--steps N` (modules, default 24), `--cap N` (`session_context_cap` for the leanmesh arm,
+default 150,000), `--model`, `--seed` (default 606) and `--out` (default `../../raw-long`). The benchmark used the
+defaults; the [quiz-diagnosis](../../quiz-diagnosis/README.md) reruns used 8 modules and `--cap 60000`.
+
 Needs `tmux` and a signed-in `claude`. Work folders are created under `/private/tmp/leanmesh-long/`; the script answers
 the folder-trust question for the folder it has just generated, and nothing else.
